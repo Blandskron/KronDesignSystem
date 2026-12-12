@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KronDesignSystem · Sistema de diseño de BLANDSKRON</title>
+    <meta
+      name="description"
+      content="Explora los componentes, temas y plantillas de KronDesignSystem. Usa HTML y CSS con cualquier framework o descarga la biblioteca para trabajar sin conexión."
+    />
+    <link rel="icon" href="dist/assets/layers.svg" />
+    <link rel="stylesheet" href="dist/kron.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script defer src="home.js"></script>
+    <script defer src="dist/brands.js"></script>
+  </head>
+  <body class="kron" data-brand="kronflow">
+    <header>
+      <div class="wrap k-toolbar">
+        <div class="k-row">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="9" fill="currentColor" />
+            <path
+              d="M9 8h5v18H9zm6 9 7-9h6l-8 9 8 9h-6z"
+              fill="var(--kron-bg)"
+            /></svg
+          ><strong>KronDesignSystem</strong>
+        </div>
+        <nav aria-label="Principal" class="k-nav">
+          <a href="showcase/index.html">Catálogo</a
+          ><a href="templates/index.html">Plantillas</a
+          ><a href="https://github.com/Blandskron/KronDesignSystem">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <p class="overline">BLANDSKRON &nbsp; / &nbsp; v0.1.0-alpha.1</p>
+          <h1>Un sistema para todas tus <em>interfaces.</em></h1>
+          <p class="intro">
+            Combina componentes, temas y plantillas con HTML y CSS. Usa tu
+            framework habitual o trabaja sin conexión.
+          </p>
+          <div class="k-row">
+            <a class="k-button" href="showcase/index.html"
+              >Explorar catálogo <span aria-hidden="true">→</span></a
+            ><a class="k-button" data-variant="secondary" href="#instalar"
+              >Instalar</a
+            >
+          </div>
+        </div>
+        <section class="k-card preview k-stack" aria-labelledby="demo">
+          <div class="k-row">
+            <h2 id="demo">Vista previa</h2>
+            <button
+              hidden
+              type="button"
+              id="theme"
+              class="k-button"
+              data-variant="secondary"
+              aria-pressed="false"
+            >
+              Modo oscuro
+            </button>
+          </div>
+          <label class="k-field" hidden id="brand-field"
+            >Marca<select class="k-input" id="brand"></select
+          ></label>
+          <div class="swatches" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="k-row type">
+            <strong>Aa</strong>
+            <div>Inter<br /><code>JetBrains Mono</code></div>
+          </div>
+          <hr class="k-divider" />
+          <div class="k-row">
+            <label
+              ><input type="checkbox" class="k-check" id="compact" /> Densidad
+              compacta</label
+            ><span class="k-badge" id="badge">KronFlow</span>
+          </div>
+        </section>
+      </section>
+      <nav aria-label="Recursos" class="k-grid">
+        <a class="k-card" href="showcase/index.html#atoms"
+          ><img class="k-icon" alt="" src="dist/assets/layers.svg" /><strong
+            >16 fichas</strong
+          >Componentes con HTML copiable</a
+        >
+        <a class="k-card" href="templates/index.html"
+          ><img
+            class="k-icon"
+            alt=""
+            src="dist/assets/layout-grid.svg"
+          /><strong>13 plantillas</strong>Patrones para aplicaciones web</a
+        >
+        <a class="k-card" href="showcase/index.html#tokens"
+          ><img class="k-icon" alt="" src="dist/assets/code.svg" /><strong
+            >10 identidades</strong
+          >Tokens de color y tipografía</a
+        >
+      </nav>
+      <section id="instalar">
+        <h2>Instalar con npm</h2>
+        <pre><code>npm install --save-exact @blandskron/design-system@0.1.0-alpha.1</code></pre>
+        <p>
+          Importa <code>@blandskron/design-system/kron.css</code> y añade la
+          clase <code>kron</code> al contenedor de tu interfaz.
+        </p>
+        <div class="k-row">
+          <a href="https://github.com/Blandskron/KronDesignSystem#readme"
+            >Guía de uso</a
+          ><a
+            href="https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1"
+            >Descarga sin conexión</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

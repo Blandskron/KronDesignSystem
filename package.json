@@ -19,7 +19,7 @@
     "prepack": "npm test",
     "fixtures": "uv run --no-project --with Django==6.1.4 python examples/render.py && esbuild examples/frameworks.js --bundle --outfile=examples/bundle.js",
     "site": "npm run build && node scripts/site.mjs",
-    "lint": "stylelint components/*.css foundations/*.css showcase/*.css && html-validate showcase/index.html examples/index.html examples/consumer.html templates/index.html"
+    "lint": "stylelint home.css components/*.css foundations/*.css showcase/*.css && html-validate index.html showcase/index.html examples/index.html examples/consumer.html templates/index.html"
   },
   "devDependencies": {
     "@angular/compiler": "^22.3.3",

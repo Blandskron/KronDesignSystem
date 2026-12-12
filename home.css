@@ -1,0 +1,123 @@
+body {
+  margin: 0;
+}
+.wrap {
+  width: min(1140px, 90%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--kron-divider);
+}
+header .k-toolbar {
+  padding: 1.25rem 0;
+  border: 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: clamp(3rem, 7vw, 7rem) 0;
+}
+h1 {
+  font-size: clamp(3rem, 5.6vw, 4.9rem);
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  margin: 0.25em 0;
+  text-wrap: balance;
+}
+em,
+.overline {
+  color: var(--kron-brand-foreground);
+  font-style: normal;
+}
+.overline {
+  font: 600 0.85rem var(--kron-mono);
+}
+.intro {
+  max-width: 32rem;
+  color: var(--kron-secondary);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+.preview {
+  background: var(--kron-canvas);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.preview .k-row {
+  justify-content: space-between;
+}
+.preview h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.preview .type {
+  justify-content: flex-start;
+  gap: 1.5rem;
+}
+.type strong {
+  font-size: 4rem;
+  letter-spacing: -0.07em;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 4rem;
+  border-radius: var(--kron-radius);
+  overflow: hidden;
+}
+.swatches i {
+  background: var(--kron-brand-selected);
+}
+.swatches i:nth-child(2) {
+  background: var(--kron-brand-base);
+}
+.swatches i:nth-child(3) {
+  background: var(--kron-brand-foreground);
+}
+.swatches i:nth-child(4) {
+  background: var(--kron-brand-active);
+}
+.swatches i:last-child {
+  background: var(--kron-text);
+}
+.k-grid a {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--kron-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.k-grid a:hover {
+  border-color: var(--kron-brand-foreground);
+}
+.k-grid strong {
+  font-size: 1.3rem;
+  color: var(--kron-text);
+  margin-top: 0.6rem;
+}
+#instalar {
+  padding: 4rem 0;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  background: var(--kron-surface);
+  border-radius: var(--kron-radius);
+}
+[hidden] {
+  display: none;
+}
+@media (max-width: 50rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  header .k-nav a {
+    padding: 0.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 4rem);
+  }
+}
