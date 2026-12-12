@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Trece patrones de interfaces para aplicaciones web creadas con KronDesignSystem."
+    />
+    <link rel="icon" href="../dist/assets/layers.svg" />
+    <title>Patrones de interfaz · KDS</title>
+    <link rel="stylesheet" href="../dist/kron.css" />
+    <script defer src="patterns.js"></script>
+  </head>
+  <body class="kron" data-brand="kronlearn">
+    <main class="k-container k-stack">
+      <a href="../showcase/index.html#patrones">Volver al catálogo</a>
+      <h1>Patrones de interfaz</h1>
+      <p>
+        Ejemplos aislados con datos ficticios. Los cambios se pierden al
+        recargar.
+      </p>
+      <nav class="k-nav" aria-label="Plantillas">
+        <a href="#p0">Landing</a><a href="#p1">Aplicación empresarial</a
+        ><a href="#p2">Dashboard</a><a href="#p3">Autenticación</a
+        ><a href="#p4">Configuración</a><a href="#p5">Administración</a
+        ><a href="#p6">Conversación</a><a href="#p7">Editor</a
+        ><a href="#p8">Educación</a><a href="#p9">Gestión documental</a
+        ><a href="#p10">Ciberseguridad</a><a href="#p11">Workspace</a
+        ><a href="#p12">Escritorio</a>
+      </nav>
+      <section id="p0" class="k-card k-stack">
+        <h2>Landing</h2>
+        <h2>Un espacio para tu equipo</h2>
+        <p>Organiza tus archivos y decide cómo verlos.</p>
+        <a class="k-button" href="../examples/index.html"
+          >Configurar mi espacio</a
+        >
+      </section>
+      <section id="p1" class="k-card k-stack">
+        <h2>Aplicación empresarial</h2>
+        <div class="k-shell">
+          <nav class="k-nav" aria-label="Aplicación">
+            <a href="#pendientes">Pendientes</a
+            ><a href="../examples/index.html">Preferencias</a>
+          </nav>
+          <section id="pendientes">
+            <h2>Revisión</h2>
+            <label
+              ><input type="checkbox" class="k-check" /> Validar
+              propuesta</label
+            >
+          </section>
+        </div>
+      </section>
+      <section id="p2" class="k-card k-stack">
+        <h2>Dashboard</h2>
+        <div class="k-grid">
+          <article class="k-card">
+            <h2>Completadas</h2>
+            <strong>18 de 24</strong
+            ><progress aria-label="Completadas" value="18" max="24"></progress>
+          </article>
+          <details class="k-card">
+            <summary>6 pendientes</summary>
+            4 en revisión y 2 sin asignar.
+          </details>
+        </div>
+      </section>
+      <section id="p3" class="k-card k-stack">
+        <h2>Autenticación</h2>
+        <form
+          class="k-stack"
+          data-confirm="Formato válido. No se enviaron credenciales."
+        >
+          <label class="k-field"
+            >Correo de prueba<input
+              class="k-input"
+              type="email"
+              required
+              placeholder="nombre@example.com" /></label
+          ><button class="k-button">Comprobar formato</button><output></output>
+        </form>
+      </section>
+      <section id="p4" class="k-card k-stack">
+        <h2>Configuración</h2>
+        <a class="k-button" href="../examples/index.html"
+          >Editar preferencias</a
+        >
+      </section>
+      <section id="p5" class="k-card k-stack">
+        <h2>Administración</h2>
+        <table class="k-table">
+          <caption>
+            Integrantes
+          </caption>
+          <tr>
+            <th>Nombre</th>
+            <th>Rol</th>
+          </tr>
+          <tr>
+            <td>Alex</td>
+            <td>
+              <select class="k-input" aria-label="Rol de Alex">
+                <option>Lectura</option>
+                <option>Edición</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+      </section>
+      <section id="p6" class="k-card k-stack">
+        <h2>Conversación</h2>
+        <div role="log" aria-label="Mensajes">
+          <p>Este historial es local.</p>
+        </div>
+        <form class="k-row" data-chat>
+          <label class="k-field"
+            >Mensaje<input class="k-input" required maxlength="500" /></label
+          ><button class="k-button">Añadir</button>
+        </form>
+      </section>
+      <section id="p7" class="k-card k-stack">
+        <h2>Editor</h2>
+        <label class="k-field"
+          >Código de ejemplo<textarea
+            class="k-input"
+            rows="6"
+            spellcheck="false"
+          >
+const tema = 'dark'</textarea></label
+        ><button class="k-button" data-count>Contar líneas</button
+        ><output></output>
+      </section>
+      <section id="p8" class="k-card k-stack">
+        <h2>Educación</h2>
+        <h2>¿Qué unidad guía el espaciado?</h2>
+        <details>
+          <summary>Ver respuesta</summary>
+          4 px y sus múltiplos.
+        </details>
+      </section>
+      <section id="p9" class="k-card k-stack">
+        <h2>Gestión documental</h2>
+        <label class="k-field"
+          >Buscar por título<input type="search" class="k-input" data-filter
+        /></label>
+        <ul>
+          <li>Guía de marca</li>
+          <li>Manual técnico</li>
+          <li>Informe mensual</li>
+        </ul>
+        <output></output>
+      </section>
+      <section id="p10" class="k-card k-stack">
+        <h2>Ciberseguridad</h2>
+        <div class="k-alert" data-status="warning">
+          Revisión de acceso pendiente
+        </div>
+        <details>
+          <summary>Consultar evento</summary>
+          Sesión de ejemplo · 10:15 UTC
+        </details>
+      </section>
+      <section id="p11" class="k-card k-stack">
+        <h2>Workspace</h2>
+        <div class="k-grid">
+          <label class="k-field"
+            >Notas<textarea class="k-input" rows="4"></textarea>
+          </label>
+          <section class="k-card">
+            <h2>Tareas</h2>
+            <label
+              ><input class="k-check" type="checkbox" /> Revisar notas</label
+            >
+          </section>
+        </div>
+      </section>
+      <section id="p12" class="k-card k-stack">
+        <h2>Escritorio</h2>
+        <div class="k-toolbar">
+          <strong>Ventana local</strong
+          ><button
+            class="k-button"
+            data-panel
+            aria-expanded="true"
+            aria-controls="inspector"
+          >
+            Inspector
+          </button>
+        </div>
+        <div id="inspector" class="k-card">Propiedades del archivo</div>
+      </section>
+    </main>
+  </body>
+</html>

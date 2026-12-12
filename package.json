@@ -1,0 +1,52 @@
+{
+  "name": "@blandskron/design-system",
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    "./*": "./dist/*",
+    ".": "./dist/tokens.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "browser": "playwright test",
+    "prepack": "npm test",
+    "fixtures": "uv run --no-project --with Django==6.1.4 python examples/render.py && esbuild examples/frameworks.js --bundle --outfile=examples/bundle.js",
+    "site": "npm run build && node scripts/site.mjs",
+    "lint": "stylelint components/*.css foundations/*.css showcase/*.css && html-validate showcase/index.html examples/index.html examples/consumer.html templates/index.html"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "esbuild": "^0.28.2",
+    "html-validate": "^11.28.0",
+    "lucide-static": "^1.91.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "vue": "^3.5.47"
+  },
+  "types": "./dist/tokens.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blandskron/KronDesignSystem.git"
+  },
+  "description": "Framework-agnostic design tokens, themes and accessible UI primitives for the Kron ecosystem.",
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  }
+}

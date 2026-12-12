@@ -1,0 +1,115 @@
+.kron :is(.k-button, .k-input) {
+  font: inherit;
+  font-size: var(--kron-small);
+  min-block-size: var(--kron-size);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.5em 1em;
+  border: 1px solid var(--kron-field-border);
+  border-radius: var(--kron-button-radius);
+  background: var(--kron-bg);
+  color: inherit;
+}
+.kron .k-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: var(--kron-button-bg);
+  color: var(--kron-button-text);
+  border-color: transparent;
+  font-weight: var(--kron-bold);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--kron-motion) var(--kron-ease);
+}
+.kron .k-button[data-variant="secondary"] {
+  color: var(--kron-text);
+  background: var(--kron-bg);
+  border-color: var(--kron-control);
+}
+.kron .k-button[data-variant="quiet"] {
+  color: var(--kron-brand-foreground);
+  background: var(--kron-brand-subtle);
+}
+.kron .k-button:enabled:hover,
+.kron a.k-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kron .k-button:enabled:active {
+  transform: translateY(1px);
+}
+.kron .k-button[aria-pressed="true"] {
+  background: var(--kron-brand-selected);
+  color: var(--kron-brand-active);
+  border-color: currentColor;
+}
+.kron :is(.k-button, .k-input):disabled {
+  opacity: var(--kron-disabled);
+  cursor: not-allowed;
+}
+.kron .k-input[aria-invalid="true"] {
+  border: 2px solid var(--kron-error);
+}
+.kron .k-icon {
+  width: var(--kron-icon);
+  height: var(--kron-icon);
+}
+.kron[data-theme="dark"] .k-icon {
+  filter: invert(1);
+}
+.kron .k-badge,
+.kron .k-avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 99px;
+  font-size: var(--kron-small);
+  background: var(--kron-brand-subtle);
+  color: var(--kron-brand-foreground);
+  padding: 0.25em 0.75em;
+  font-weight: 600;
+}
+.kron .k-avatar {
+  inline-size: var(--kron-size);
+  block-size: var(--kron-size);
+  padding: 0;
+}
+.kron .k-divider {
+  border: 0;
+  border-block-start: 1px solid var(--kron-divider);
+  width: 100%;
+}
+.kron .k-check {
+  width: 1.2rem;
+  height: 1.2rem;
+  vertical-align: middle;
+}
+.kron .k-skeleton {
+  display: block;
+  background: var(--kron-surface);
+  height: 1em;
+  border-radius: var(--kron-radius);
+}
+.kron .k-spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: k-spin 0.8s linear infinite;
+}
+@keyframes k-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kron .k-spinner {
+    animation: none;
+  }
+}
+.kron .k-button[hidden] {
+  display: none;
+}

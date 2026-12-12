@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+test-results/
+__pycache__/
+playwright-report/
+site/
+examples/rendered.html
+examples/bundle.js
+kds-static-*.zip
