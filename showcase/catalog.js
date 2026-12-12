@@ -50,7 +50,9 @@ function refresh() {
       swatch = document.createElement("i");
     const prop = "--kron-" + key;
     swatch.style.backgroundColor = "var(" + prop + ")";
-    item.append(swatch, prop, styles.getPropertyValue(prop));
+    const label = document.createElement("code");
+    label.textContent = prop;
+    item.append(swatch, label, styles.getPropertyValue(prop).trim());
     get("palette").append(item);
   }
 }
