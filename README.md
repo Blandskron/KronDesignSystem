@@ -2,7 +2,7 @@
 
 Un sistema de diseño para construir interfaces con HTML y CSS, con o sin framework. La primera alfa incluye 16 fichas de componentes, 13 plantillas y 10 identidades experimentales. El catálogo funciona sin conexión.
 
-[Descargar v0.1.0-alpha.1](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1) · [Paquete npm](https://www.npmjs.com/package/@blandskron/design-system) · [Contratos de componentes](docs/COMPONENT_CATALOG.md) · [Pruebas y alcance](docs/VALIDATION.md)
+[Explorar el sitio](https://blandskron.github.io/KronDesignSystem/) · [Descargar v0.1.0-alpha.1](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1) · [Paquete npm](https://www.npmjs.com/package/@blandskron/design-system) · [Contratos de componentes](docs/COMPONENT_CATALOG.md) · [Pruebas y alcance](docs/VALIDATION.md)
 
 ![Catálogo en modo claro con la marca KronFlow, selector de densidad y variantes de botones](docs/images/catalogo.png)
 
