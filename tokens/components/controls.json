@@ -1,0 +1,11 @@
+{
+  "dimension": {
+    "button-radius": "{radius}",
+    "field-gap": "{space-2}"
+  },
+  "color": {
+    "button-bg": "{black}",
+    "button-text": "{white}",
+    "field-border": "{control}"
+  }
+}

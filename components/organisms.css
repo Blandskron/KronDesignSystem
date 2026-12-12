@@ -1,0 +1,43 @@
+.kron .k-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 48rem) {
+  .kron .k-shell {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+.kron .k-toolbar {
+  display: flex;
+  gap: var(--kron-space-3);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--kron-space-4);
+  border-block-end: 1px solid var(--kron-divider);
+}
+.kron .k-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--kron-small);
+}
+.kron .k-table :is(th, td) {
+  text-align: start;
+  border-bottom: 1px solid var(--kron-divider);
+  padding: 0.75em;
+}
+.kron .k-table th {
+  background: var(--kron-surface);
+}
+.kron .k-dialog {
+  background: var(--kron-raised);
+  color: var(--kron-text);
+  border: 1px solid var(--kron-control);
+  padding: var(--kron-space-6);
+  border-radius: var(--kron-radius);
+  max-inline-size: min(90%, 32rem);
+}
+.kron .k-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}

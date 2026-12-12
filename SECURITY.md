@@ -1,0 +1,2 @@
+# Seguridad
+Reporta vulnerabilidades por canal privado al mantenedor, idealmente GitHub Security Advisories. Incluye versión, impacto y reproducción sin secretos. No abras incidencias públicas con datos sensibles. Para el catálogo limita default-src, script-src, style-src, img-src y font-src a 'self', object-src y base-uri a 'none'. Revisa lockfile, licencias y SVG antes de actualizar. Los fixtures JIT de desarrollo se excluyen del sitio.

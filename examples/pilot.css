@@ -1,0 +1,7 @@
+#flow { --kf-accent: #0f766e; }
+#flow.kron { --kf-accent: var(--kron-brand-foreground); }
+#flow a { color: var(--kf-accent); }
+#code { --accent: #4f46e5; }
+#code.kron { --accent: var(--kron-brand-foreground); }
+#code a { color: var(--accent); }
+pre { color: #606060; }

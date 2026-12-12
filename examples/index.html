@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Preferencias locales con KronDesignSystem"
+    />
+    <link rel="icon" href="../dist/assets/layers.svg" />
+    <title>Preferencias · KDS</title>
+    <link rel="stylesheet" href="../dist/kron.css" />
+    <script defer src="preferences.js"></script>
+  </head>
+  <body class="kron" data-brand="kroncode">
+    <main class="k-container">
+      <a href="../showcase/index.html">Volver al catálogo</a>
+      <h1>Preferencias</h1>
+      <form class="k-card k-stack">
+        <label class="k-field"
+          >Tema<select name="theme" class="k-input">
+            <option value="light">Claro</option>
+            <option value="dark">Oscuro</option>
+          </select></label
+        ><label class="k-field"
+          >Densidad<select name="density" class="k-input">
+            <option value="default">Normal</option>
+            <option value="compact">Compacta</option>
+            <option value="comfortable">Cómoda</option>
+          </select></label
+        ><button class="k-button">Aplicar a esta página</button
+        ><output></output>
+      </form>
+    </main>
+  </body>
+</html>
