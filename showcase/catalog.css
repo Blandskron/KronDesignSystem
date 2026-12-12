@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+}
+.skip {
+  position: absolute;
+  inset-block-start: -10rem;
+}
+.skip:focus {
+  top: 0;
+  background: var(--kron-bg);
+}
+.top {
+  padding: 1rem 3vw;
+}
+.top .k-field,
+.tools .k-field {
+  display: flex;
+  align-items: center;
+  color: var(--kron-secondary);
+  flex-wrap: wrap;
+}
+.version {
+  font: 0.8rem var(--kron-mono);
+  color: var(--kron-secondary);
+}
+aside {
+  background: var(--kron-canvas);
+  padding: 2rem 1.4rem;
+  border-inline-end: 1px solid var(--kron-divider);
+}
+aside .k-nav {
+  flex-direction: column;
+}
+.eyebrow {
+  font: 600 0.75rem var(--kron-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kron-brand-foreground);
+}
+aside .eyebrow {
+  margin: 1rem 0.7rem;
+  color: var(--kron-secondary);
+}
+aside nav + .eyebrow {
+  margin-top: 2.5rem;
+}
+main {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 4rem);
+  min-width: 0;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin: 0.3em 0;
+}
+h1 + p {
+  color: var(--kron-secondary);
+}
+h2 {
+  letter-spacing: -0.035em;
+  margin: 2rem 0 1rem;
+}
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.tools {
+  padding-block: 1rem;
+  gap: 1.5rem;
+}
+.sample {
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+.sample header {
+  padding: 0.75rem 1.4rem;
+}
+.preview {
+  padding: clamp(1rem, 4vw, 3rem);
+  justify-content: center;
+  background: var(--kron-canvas);
+}
+.sample > details {
+  border-top: 1px solid var(--kron-divider);
+  padding: 1rem 1.4rem;
+}
+summary {
+  cursor: pointer;
+  font: 600 0.85rem var(--kron-mono);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  background: var(--kron-surface);
+}
+#palette div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid var(--kron-divider);
+  border-radius: 12px;
+}
+#palette i {
+  display: block;
+  height: 3rem;
+  border: 1px solid var(--kron-divider);
+  border-radius: 6px;
+}
+@media (max-width: 48rem) {
+  aside {
+    padding: 0.5rem;
+  }
+  aside .k-nav {
+    flex-direction: row;
+  }
+  aside .eyebrow,
+  aside nav + * ~ nav {
+    display: none;
+  }
+  .top .k-field {
+    display: grid;
+  }
+  .top .k-row {
+    gap: 0.5rem;
+  }
+  .top select {
+    padding: 0.35rem;
+  }
+}

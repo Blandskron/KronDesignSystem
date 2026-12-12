@@ -1,0 +1,69 @@
+.kron {
+  --kron-size: var(--kron-default);
+  font: var(--kron-weight) var(--kron-body)/var(--kron-line) var(--kron-sans);
+  color: var(--kron-text);
+  background: var(--kron-bg);
+  color-scheme: light;
+  overflow-wrap: anywhere;
+  accent-color: var(--kron-brand-foreground);
+}
+.kron[data-theme="dark"] {
+  color-scheme: dark;
+}
+.kron[data-density="compact"] {
+  --kron-size: var(--kron-compact);
+}
+.kron[data-density="comfortable"] {
+  --kron-size: var(--kron-comfortable);
+}
+.kron :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+.kron :focus-visible {
+  outline: 3px solid var(--kron-brand-focus);
+  outline-offset: 3px;
+}
+.kron :where(code, pre, kbd) {
+  font-family: var(--kron-mono);
+  font-size: var(--kron-small);
+}
+.kron a {
+  color: var(--kron-brand-foreground);
+  text-underline-offset: 0.2em;
+}
+.kron a:hover {
+  color: var(--kron-brand-hover);
+}
+.kron a:active {
+  color: var(--kron-brand-active);
+}
+.kron .k-stack,
+.kron .k-grid {
+  display: grid;
+  gap: var(--kron-space-4);
+  min-width: 0;
+}
+.kron .k-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.kron .k-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kron-space-3);
+}
+.kron .k-container {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--kron-space-6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kron {
+    --kron-motion: 0ms;
+  }
+}
+@media (forced-colors: active) {
+  .kron :focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explora los componentes, temas y tokens de KronDesignSystem. Ejemplos de HTML accesible y CSS local."
+    />
+    <link rel="icon" href="../dist/assets/layers.svg" />
+    <title>KronDesignSystem · Biblioteca de componentes</title>
+    <link rel="stylesheet" href="../dist/kron.css" />
+    <link rel="stylesheet" href="catalog.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="../dist/brands.js"></script>
+    <script defer src="../dist/interactions.js"></script>
+  </head>
+  <body class="kron" data-brand="kronflow">
+    <a class="skip" href="#componentes">Saltar al contenido</a>
+    <header class="k-toolbar top">
+      <div class="k-row">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="9" fill="currentColor" />
+          <path
+            d="M9 8h5v18H9zm6 9 7-9h6l-8 9 8 9h-6z"
+            fill="var(--kron-bg)"
+          /></svg
+        ><strong>KronDesignSystem</strong><span class="version">α 0.1</span>
+      </div>
+      <div class="k-row">
+        <label class="k-field"
+          >Marca<select id="brand" class="k-input"></select></label
+        ><label class="k-field"
+          >Tema<select id="theme" class="k-input">
+            <option value="light">Claro</option>
+            <option value="dark">Oscuro</option>
+          </select></label
+        ><label class="k-field"
+          >Densidad<select id="density" class="k-input">
+            <option value="default">Normal</option>
+            <option value="compact">Compacta</option>
+            <option value="comfortable">Cómoda</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <div class="k-shell">
+      <aside>
+        <p class="eyebrow">Documentación</p>
+        <nav class="k-nav" aria-label="Principal">
+          <a href="#componentes" aria-current="location">Componentes</a
+          ><a href="#tokens">Tokens</a><a href="#fundamentos">Fundamentos</a
+          ><a href="#patrones">Patrones</a><a href="#instalar">Instalar</a
+          ><a href="#agentes">Agentes</a><a href="#versiones">Versiones</a>
+        </nav>
+        <p class="eyebrow">Biblioteca</p>
+        <nav class="k-nav" aria-label="Atomic Design">
+          <a href="#atoms">Átomos</a><a href="#molecules">Moléculas</a
+          ><a href="#organisms">Organismos</a>
+        </nav>
+      </aside>
+      <main id="componentes">
+        <p class="eyebrow">KDS &nbsp; / &nbsp; BY BLANDSKRON</p>
+        <h1>Componentes</h1>
+        <p>
+          Explora la biblioteca, ajusta su apariencia y copia el HTML para tu
+          proyecto.
+        </p>
+        <div class="k-row tools">
+          <label class="k-field"
+            >Botones<select id="state" class="k-input">
+              <option value="normal">Disponibles</option>
+              <option value="disabled">Desactivados</option>
+              <option value="loading">Cargando</option>
+            </select></label
+          ><label class="k-field"
+            >Variante<select id="variant" class="k-input">
+              <option value="all">Todas</option>
+              <option value="primary">Primaria</option>
+              <option value="secondary">Secundaria</option>
+              <option value="quiet">Sutil</option>
+            </select></label
+          ><span role="status" id="feedback"></span>
+        </div>
+        <section id="atoms">
+          <h2>Átomos</h2>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Botones</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Botones"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <button type="button" class="k-button">Guardar cambios</button
+              ><button type="button" class="k-button" data-variant="secondary">
+                Cancelar</button
+              ><button type="button" class="k-button" data-variant="quiet">
+                Más opciones
+              </button>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Controles</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Controles"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <label
+                ><input class="k-check" type="checkbox" checked />
+                Recordarme</label
+              ><label
+                ><input type="radio" class="k-check" name="format" checked />
+                CSS</label
+              ><label
+                ><input type="radio" class="k-check" name="format" />
+                JSON</label
+              ><label
+                ><input type="checkbox" role="switch" class="k-check" />
+                Avisos</label
+              >
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Identidad</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Identidad"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <span class="k-avatar">BK</span><span class="k-badge">Diseño</span
+              ><a href="#instalar">Instalación</a>
+              <hr class="k-divider" />
+              <span data-status="success">✓ Disponible</span>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Carga</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Carga"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <span role="status"
+                ><span class="k-spinner"></span> Cargando…</span
+              ><span class="k-skeleton" aria-hidden="true">　　　　</span>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+        </section>
+        <section id="molecules">
+          <h2>Moléculas</h2>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Formulario</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Formulario"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <label class="k-field"
+                >Nombre<input
+                  class="k-input"
+                  placeholder="Nombre del equipo" /></label
+              ><label class="k-field"
+                >Idioma<select class="k-input">
+                  <option>Español</option>
+                  <option>English</option>
+                </select></label
+              ><label class="k-field"
+                >Buscar<input class="k-input" type="search"
+              /></label>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Mensajes</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Mensajes"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <section class="k-alert" data-status="warning">
+                Atención. Hay cambios sin guardar.
+              </section>
+              <details>
+                <summary>Ver detalles</summary>
+                Guarda el archivo antes de salir.
+              </details>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Navegación</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Navegación"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <nav class="k-nav" aria-label="Secciones de ejemplo">
+                <a href="#componentes" aria-current="location">Biblioteca</a
+                ><a href="#tokens">Tokens</a>
+              </nav>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Tarjeta</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Tarjeta"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <article class="k-card">
+                <span class="k-badge">Equipo</span>
+                <h3>Recursos compartidos</h3>
+                <a href="#instalar">Ver guía</a>
+              </article>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+        </section>
+        <section id="organisms">
+          <h2>Organismos</h2>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Tabla</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Tabla"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <table class="k-table">
+                <caption>
+                  Archivos locales
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Archivo</th>
+                    <th>Formato</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>kron.css</td>
+                    <td>CSS</td>
+                  </tr>
+                  <tr>
+                    <td>tokens.json</td>
+                    <td>JSON</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Diálogo</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Diálogo"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <button
+                type="button"
+                class="k-button"
+                commandfor="demo"
+                command="show-modal"
+              >
+                Abrir diálogo
+              </button>
+              <dialog class="k-dialog" id="demo" aria-labelledby="dialog-title">
+                <h3 id="dialog-title">Preferencias locales</h3>
+                <p>Los cambios se aplican solo a esta vista.</p>
+                <form method="dialog">
+                  <button class="k-button">Cerrar</button>
+                </form>
+              </dialog>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Herramientas</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Herramientas"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <header class="k-toolbar">
+                <strong>Mi espacio</strong
+                ><a href="#tokens">Consultar tokens</a>
+              </header>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+        </section>
+        <section>
+          <h2>Controles compuestos</h2>
+          <p>
+            Para pestañas, ayuda y búsqueda añade dist/interactions.js con
+            defer.
+          </p>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Pestañas</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Pestañas"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <div data-k-tabs>
+                <nav class="k-nav" aria-label="Recursos">
+                  <a href="#css-file">CSS</a><a href="#json-file">JSON</a>
+                </nav>
+                <section id="css-file">Estilos para la web</section>
+                <section id="json-file">Tokens para otras plataformas</section>
+              </div>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Ayuda contextual</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Ayuda contextual"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <span data-k-tip
+                ><a href="#tokens" aria-describedby="help">Ver paleta</a>
+                <span id="help" role="tooltip"
+                  >Consulta valores por tema</span
+                ></span
+              >
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Filtros</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Filtros"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <fieldset class="k-row">
+                <legend>Formatos</legend>
+                <label class="k-badge"
+                  ><span><input type="checkbox" checked /> CSS</span></label
+                ><label class="k-badge"
+                  ><span><input type="checkbox" /> JSON</span></label
+                >
+              </fieldset>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Ruta y paginación</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Ruta y paginación"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <nav aria-label="Ruta">
+                <a href="#componentes">Inicio</a> /
+                <span aria-current="page">Controles</span>
+              </nav>
+              <nav class="k-nav" aria-label="Paginación">
+                <a href="#atoms" aria-current="page">1</a
+                ><a href="#molecules">2</a><a href="#organisms">3</a>
+              </nav>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+          <article class="k-card sample">
+            <header class="k-toolbar">
+              <h3>Paleta de comandos</h3>
+              <button
+                type="button"
+                class="k-button copy"
+                data-variant="secondary"
+                aria-label="Copiar código de Paleta de comandos"
+              >
+                Copiar
+              </button>
+            </header>
+            <div class="preview k-row">
+              <div data-k-commands class="k-stack">
+                <label class="k-field"
+                  >Buscar acción<input class="k-input" type="search" /></label
+                ><a href="#tokens">Ver tokens</a
+                ><a href="#instalar">Instalar biblioteca</a
+                ><output aria-label="Coincidencias"></output>
+              </div>
+            </div>
+            <details>
+              <summary>HTML</summary>
+              <pre><code></code></pre>
+            </details>
+          </article>
+        </section>
+        <section id="tokens">
+          <h2>Tokens</h2>
+          <p>Valores efectivos de la marca y el tema seleccionados.</p>
+          <div class="k-grid" id="palette"></div>
+          <p>
+            <a href="../dist/tokens.json">Consultar todos los tokens en JSON</a>
+          </p>
+        </section>
+        <section id="fundamentos">
+          <h2>Fundamentos</h2>
+          <p>
+            Inter para lectura y <code>JetBrains Mono para código</code>. Ritmo
+            de 4 px, superficies neutras y foco visible. Cada alerta comunica su
+            significado con texto.
+          </p>
+          <div class="k-row">
+            <img
+              class="k-icon"
+              src="../dist/assets/layers.svg"
+              alt="layers"
+            /><img
+              class="k-icon"
+              src="../dist/assets/check.svg"
+              alt="check"
+            /><img
+              class="k-icon"
+              src="../dist/assets/copy.svg"
+              alt="copy"
+            /><img
+              class="k-icon"
+              src="../dist/assets/search.svg"
+              alt="search"
+            /><img
+              class="k-icon"
+              src="../dist/assets/arrow-right.svg"
+              alt="arrow-right"
+            /><img class="k-icon" src="../dist/assets/sun.svg" alt="sun" /><img
+              class="k-icon"
+              src="../dist/assets/moon.svg"
+              alt="moon"
+            /><img class="k-icon" src="../dist/assets/box.svg" alt="box" /><img
+              class="k-icon"
+              src="../dist/assets/code.svg"
+              alt="code"
+            /><img
+              class="k-icon"
+              src="../dist/assets/settings.svg"
+              alt="settings"
+            /><img
+              class="k-icon"
+              src="../dist/assets/circle-check.svg"
+              alt="circle-check"
+            /><img
+              class="k-icon"
+              src="../dist/assets/layout-grid.svg"
+              alt="layout-grid"
+            /><img
+              class="k-icon"
+              src="../dist/assets/plus.svg"
+              alt="plus"
+            /><img class="k-icon" src="../dist/assets/x.svg" alt="x" />
+          </div>
+        </section>
+        <section id="patrones">
+          <h2>Patrones</h2>
+          <p>
+            <a href="../templates/index.html">Explorar 13 plantillas</a>.
+            Combina navegación, formulario y confirmación en una
+            <a href="../examples/index.html">página de preferencias</a>.
+          </p>
+        </section>
+        <section id="instalar">
+          <h2>Instalar</h2>
+          <p>
+            Copia dist con assets. En HTML, Django o Blade enlaza la hoja desde
+            tus estáticos. En React usa className. Vue y Angular aceptan class.
+          </p>
+          <pre><code>&lt;link rel="stylesheet" href="dist/kron.css"&gt;
+&lt;main class="kron" data-brand="kronflow"&gt;
+  &lt;button class="k-button"&gt;Guardar&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+        </section>
+        <section id="agentes">
+          <h2>Agentes</h2>
+          <p>
+            Empieza por kron-design-system y aplica la especialidad según la
+            tarea.
+          </p>
+          <ul>
+            <li><code>kron-design-system</code> · Diseñar pantallas KDS</li>
+            <li><code>kron-branding</code> · Registrar identidad</li>
+            <li><code>design-tokens</code> · Cambiar escalas y alias</li>
+            <li><code>atomic-design</code> · Diseñar componentes</li>
+            <li><code>ui-ux-pro-max</code> · Evaluar jerarquía y usabilidad</li>
+            <li><code>accessibility-wcag</code> · Revisar accesibilidad</li>
+            <li><code>responsive-design</code> · Validar adaptación</li>
+            <li><code>interaction-design</code> · Definir estados</li>
+            <li><code>motion-design</code> · Diseñar movimiento</li>
+            <li><code>frontend-integration</code> · Integrar un consumidor</li>
+            <li>
+              <code>visual-quality-assurance</code> · Controlar regresión visual
+            </li>
+            <li>
+              <code>design-system-governance</code> · Revisar cambios públicos
+            </li>
+          </ul>
+        </section>
+        <section id="versiones">
+          <h2>Versiones</h2>
+          <p>
+            0.1.0-alpha.1 · Primera vista previa de tokens, temas y controles.
+            Para contribuir, documenta el caso de uso y añade pruebas de teclado
+            y contraste antes de abrir una solicitud de cambios.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
