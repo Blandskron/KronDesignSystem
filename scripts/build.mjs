@@ -1,5 +1,6 @@
 import fs from "node:fs";
-import { palette, resolve, ratio } from "./tokens.mjs";
+import { mix, palette, resolve, ratio } from "./tokens.mjs";
+import { documents } from "./contracts.mjs";
 const read = (p) => fs.readFileSync(p, "utf8").replaceAll("\r\n", "\n");
 const json = (p) => JSON.parse(read(p));
 const out = (p, v) => fs.writeFileSync("dist/" + p, v);
@@ -17,6 +18,14 @@ const rule = (sel, obj, prefix = "") =>
     .map(([k, v]) => "--kron-" + prefix + k + ":" + v + ";")
     .join("") +
   "}\n";
+// The dark values also serve data-theme="system" when the device prefers dark.
+const themed = (dark, tail, obj, prefix) =>
+  dark
+    ? rule(".kron[data-theme=dark]" + tail, obj, prefix) +
+      "@media (prefers-color-scheme:dark){" +
+      rule(".kron[data-theme=system]" + tail, obj, prefix).trimEnd() +
+      "}\n"
+    : rule(".kron" + tail, obj, prefix);
 const layer = (css) => "@layer kron {\n" + css + "}\n";
 let css = "",
   identities = "";
@@ -33,6 +42,7 @@ for (const mode of ["light", "dark"]) {
     for (const k of [
       "text",
       "secondary",
+      "tertiary",
       "error",
       "success",
       "warning",
@@ -43,9 +53,11 @@ for (const mode of ["light", "dark"]) {
     ])
       if (ratio(t[k], t[bg]) < (k === "control" ? 3 : 4.5))
         throw Error(k + " on " + bg);
-  if (ratio(t.tertiary, t.bg) < 4.5) throw Error("tertiary");
-  const block = rule(".kron" + (dark ? "[data-theme=dark]" : ""), t);
-  css += block;
+  for (const k of ["success", "warning", "error", "info"]) {
+    t[k + "-subtle"] = mix(t.bg, t[k], dark ? 0.16 : 0.1);
+    if (ratio(t[k], t[k + "-subtle"]) < 4.5) throw Error(k + "-subtle");
+  }
+  css += themed(dark, "", t);
   out("themes/" + mode + ".css", layer(rule(".kron", t)));
 }
 for (const [name, base] of brands) {
@@ -57,9 +69,8 @@ for (const [name, base] of brands) {
   for (const [mode, t] of Object.entries(data.themes)) {
     const dark = mode === "dark";
     const colors = (entry[mode] = palette(base, t, dark));
-    const selector = ".kron" + (dark ? "[data-theme=dark]" : "");
-    if (id === "krondesignsystem") css += rule(selector, colors, "brand-");
-    block += rule(selector + "[data-brand=" + id + "]", colors, "brand-");
+    if (id === "krondesignsystem") css += themed(dark, "", colors, "brand-");
+    block += themed(dark, "[data-brand=" + id + "]", colors, "brand-");
   }
   out("brands/" + id + ".css", layer(block));
   identities += block;
@@ -152,4 +163,8 @@ out(
     "}))",
 );
 console.log(brands.length, "brands validated");
-out("interactions.js",read("components/interactions.js"));
+out("interactions.js", read("components/interactions.js"));
+const docs = documents(Object.keys(data.brands));
+out("contracts.json", docs.json);
+out("llms.txt", docs.llms);
+fs.writeFileSync("docs/COMPONENT_CATALOG.md", docs.catalog);

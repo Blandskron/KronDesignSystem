@@ -15,8 +15,8 @@
     <script defer src="../dist/brands.js"></script>
     <script defer src="../dist/interactions.js"></script>
   </head>
-  <body class="kron" data-brand="kronflow">
-    <a class="skip" href="#componentes">Saltar al contenido</a>
+  <body class="kron" data-theme="system" data-brand="kronflow">
+    <a class="k-skip" href="#componentes">Saltar al contenido</a>
     <header class="k-toolbar top">
       <div class="k-row">
         <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
@@ -25,13 +25,14 @@
             d="M9 8h5v18H9zm6 9 7-9h6l-8 9 8 9h-6z"
             fill="var(--kron-bg)"
           /></svg
-        ><strong>KronDesignSystem</strong><span class="version">α 0.1</span>
+        ><strong>KronDesignSystem</strong><span class="version">0.2</span>
       </div>
       <div class="k-row">
         <label class="k-field"
           >Marca<select id="brand" class="k-input"></select></label
         ><label class="k-field"
           >Tema<select id="theme" class="k-input">
+            <option value="system">Sistema</option>
             <option value="light">Claro</option>
             <option value="dark">Oscuro</option>
           </select></label
@@ -79,6 +80,7 @@
               <option value="primary">Primaria</option>
               <option value="secondary">Secundaria</option>
               <option value="quiet">Sutil</option>
+              <option value="danger">Peligro</option>
             </select></label
           ><span role="status" id="feedback"></span>
         </div>
@@ -101,7 +103,9 @@
               ><button type="button" class="k-button" data-variant="secondary">
                 Cancelar</button
               ><button type="button" class="k-button" data-variant="quiet">
-                Más opciones
+                Más opciones</button
+              ><button type="button" class="k-button" data-variant="danger">
+                Eliminar
               </button>
             </div>
             <details>
@@ -122,17 +126,17 @@
               </button>
             </header>
             <div class="preview k-row">
-              <label
+              <label class="k-choice"
                 ><input class="k-check" type="checkbox" checked />
                 Recordarme</label
-              ><label
+              ><label class="k-choice"
                 ><input type="radio" class="k-check" name="format" checked />
                 CSS</label
-              ><label
+              ><label class="k-choice"
                 ><input type="radio" class="k-check" name="format" />
                 JSON</label
-              ><label
-                ><input type="checkbox" role="switch" class="k-check" />
+              ><label class="k-choice"
+                ><input type="checkbox" role="switch" class="k-check" checked />
                 Avisos</label
               >
             </div>
@@ -157,7 +161,10 @@
               <span class="k-avatar">BK</span><span class="k-badge">Diseño</span
               ><a href="#instalar">Instalación</a>
               <hr class="k-divider" />
-              <span data-status="success">✓ Disponible</span>
+              <span class="k-badge" data-status="success">Aprobado</span
+              ><span class="k-badge" data-status="warning">Por vencer</span
+              ><span class="k-badge" data-status="error">Vencido</span
+              ><span class="k-badge" data-status="info">En revisión</span>
             </div>
             <details>
               <summary>HTML</summary>
@@ -201,7 +208,7 @@
                 Copiar
               </button>
             </header>
-            <div class="preview k-row">
+            <div class="preview k-grid">
               <label class="k-field"
                 >Nombre<input
                   class="k-input"
@@ -212,8 +219,17 @@
                   <option>English</option>
                 </select></label
               ><label class="k-field"
-                >Buscar<input class="k-input" type="search"
-              /></label>
+                >Correo<input
+                  class="k-input"
+                  type="email"
+                  value="ana@"
+                  aria-invalid="true"
+                  aria-describedby="email-error" /><span
+                  class="k-error"
+                  id="email-error"
+                  >Escribe un correo como ana@ejemplo.cl</span
+                ></label
+              >
             </div>
             <details>
               <summary>HTML</summary>
@@ -309,27 +325,40 @@
               </button>
             </header>
             <div class="preview k-row">
-              <table class="k-table">
-                <caption>
-                  Archivos locales
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Archivo</th>
-                    <th>Formato</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>kron.css</td>
-                    <td>CSS</td>
-                  </tr>
-                  <tr>
-                    <td>tokens.json</td>
-                    <td>JSON</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div
+                class="k-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Archivos del paquete"
+              >
+                <table class="k-table">
+                  <caption>
+                    Archivos del paquete
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Archivo</th>
+                      <th scope="col">Formato</th>
+                      <th scope="col">Contenido</th>
+                      <th scope="col">Obligatorio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>kron.css</td>
+                      <td>CSS</td>
+                      <td>Componentes, temas y marcas</td>
+                      <td>Sí</td>
+                    </tr>
+                    <tr>
+                      <td>interactions.js</td>
+                      <td>JavaScript</td>
+                      <td>Pestañas, ayuda y comandos</td>
+                      <td>No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
             <details>
               <summary>HTML</summary>
@@ -610,41 +639,31 @@
             tus estáticos. En React usa className. Vue y Angular aceptan class.
           </p>
           <pre><code>&lt;link rel="stylesheet" href="dist/kron.css"&gt;
-&lt;main class="kron" data-brand="kronflow"&gt;
-  &lt;button class="k-button"&gt;Guardar&lt;/button&gt;
-&lt;/main&gt;</code></pre>
+&lt;html class="kron" data-theme="system" data-brand="kronflow"&gt;
+&lt;button class="k-button"&gt;Guardar&lt;/button&gt;</code></pre>
         </section>
         <section id="agentes">
           <h2>Agentes</h2>
           <p>
-            Empieza por kron-design-system y aplica la especialidad según la
-            tarea.
+            El paquete trae una guía breve con la clase de cada pieza. Este
+            comando la copia donde la leen Claude Code, Codex y Gemini CLI.
           </p>
-          <ul>
-            <li><code>kron-design-system</code> · Diseñar pantallas KDS</li>
-            <li><code>kron-branding</code> · Registrar identidad</li>
-            <li><code>design-tokens</code> · Cambiar escalas y alias</li>
-            <li><code>atomic-design</code> · Diseñar componentes</li>
-            <li><code>ui-ux-pro-max</code> · Evaluar jerarquía y usabilidad</li>
-            <li><code>accessibility-wcag</code> · Revisar accesibilidad</li>
-            <li><code>responsive-design</code> · Validar adaptación</li>
-            <li><code>interaction-design</code> · Definir estados</li>
-            <li><code>motion-design</code> · Diseñar movimiento</li>
-            <li><code>frontend-integration</code> · Integrar un consumidor</li>
-            <li>
-              <code>visual-quality-assurance</code> · Controlar regresión visual
-            </li>
-            <li>
-              <code>design-system-governance</code> · Revisar cambios públicos
-            </li>
-          </ul>
+          <pre><code>npx @blandskron/design-system skill</code></pre>
+          <p>
+            Los programas pueden leer los
+            <a href="../dist/contracts.json">contratos en JSON</a>.
+          </p>
         </section>
         <section id="versiones">
           <h2>Versiones</h2>
           <p>
-            0.1.0-alpha.1 · Primera vista previa de tokens, temas y controles.
-            Para contribuir, documenta el caso de uso y añade pruebas de teclado
-            y contraste antes de abrir una solicitud de cambios.
+            0.2.0 · Botones legibles en todos sus estados, tema del sistema,
+            interruptor propio, tablas que no parten palabras y guía para
+            agentes. Consulta
+            <a
+              href="https://github.com/Blandskron/KronDesignSystem/blob/main/CHANGELOG.md"
+              >todos los cambios</a
+            >.
           </p>
         </section>
       </main>

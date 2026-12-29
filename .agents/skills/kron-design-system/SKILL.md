@@ -1,10 +1,8 @@
 ---
 name: kron-design-system
-description: Diseñar pantallas KDS en KronDesignSystem.
+description: Diseñar o cambiar pantallas con KronDesignSystem en este repositorio. Úsalo para el catálogo, la portada, las plantillas y los ejemplos.
 ---
 # Diseñar pantallas KDS
-Consulta docs/DESIGN_SYSTEM.md desde la raíz y aplica AGENTS.md.
+Lee skills/kron-design-system/SKILL.md desde la raíz. Es la misma guía que recibe quien instala el paquete. Aplica también AGENTS.md.
 
-Identifica tarea y marca. Compón HTML semántico dentro de .kron. Verifica que funcione sin scripts.
-
-Aceptación — adjunta evidencia de esa comprobación y enumera limitaciones.
+Si falta una pieza, agrégala primero en components/contracts.mjs con su ejemplo. npm test y npm run browser la prueban en todas las marcas.

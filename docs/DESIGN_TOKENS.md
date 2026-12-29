@@ -1,5 +1,25 @@
-# Contrato de tokens
+# Tokens
 
-Edita tokens/primitives/base.json para escalas, semantic/themes.json para roles y components/controls.json para alias {nombre}. El registro de marcas aporta la cuarta capa. La sintaxis de alias está inspirada en DTCG. El JSON resuelto es un perfil propio, sin conformidad DTCG declarada.
+Son variables CSS con el prefijo `--kron-`. Cambian solas con el tema y la marca, así que un color hecho con tokens funciona en ambos temas.
 
-npm run build genera dist/tokens.json, tokens.js con export default, tokens.d.ts, tokens.scss con referencias CSS y hojas independientes. Los números son adimensionales, las dimensiones conservan unidades. Los colores se expresan en sRGB hexadecimal. Scripts/tokens.mjs comprueba claves entre grupos, tipos, grafo y contraste. El texto terciario se reserva para bg. Los divisores son decorativos. Usa control para contornos y foreground sobre selected. Para gráficos acompaña series con rótulos y patrones.
+| Uso | Tokens |
+|---|---|
+| Fondos | `bg`, `canvas`, `surface`, `raised` |
+| Texto | `text`, `secondary`, `tertiary` |
+| Líneas | `divider` decora, `control` delimita un control |
+| Marca | `brand-foreground` para texto e iconos, `brand-subtle` y `brand-selected` para fondos, `brand-hover`, `brand-active`, `brand-focus` |
+| Estados | `success`, `warning`, `error`, `info`, y su fondo, como `success-subtle` |
+| Gráficos | `series-a`, `series-b`, siempre con rótulo |
+| Espacio | `space-1` (4 px), `space-2` (8), `space-3` (12), `space-4` (16), `space-6` (24), `space-8` (32) |
+| Texto y forma | `small`, `body`, `title`, `weight`, `bold`, `line`, `sans`, `mono`, `radius`, `icon` |
+| Movimiento | `motion`, que vale 0 con movimiento reducido, y `ease` |
+
+La compilación comprueba que cada texto alcance 4,5:1 sobre los cuatro fondos y que `control` alcance 3:1. `brand-base` es el color original de la marca y no garantiza contraste.
+
+## Archivos
+
+`tokens.json`, `tokens.js` con sus tipos, `tokens.scss` y `tokens.css`, todos en `dist`. Los colores están en sRGB hexadecimal.
+
+## Editarlos
+
+Las escalas están en `tokens/primitives/base.json`, los roles en `tokens/semantic/themes.json`, los alias en `tokens/components/controls.json` y las marcas en `tokens/brands/registry.json`. Un alias se escribe `{nombre}`, con una sintaxis inspirada en DTCG. El resultado es un formato propio y no declara conformidad con DTCG. `npm run build` rechaza claves repetidas, ciclos, tipos incorrectos y pares ilegibles.

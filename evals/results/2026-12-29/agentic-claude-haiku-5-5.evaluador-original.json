@@ -1,0 +1,454 @@
+{
+  "schema": "kds-agentic/1",
+  "model": [
+    "claude-haiku-5-5"
+  ],
+  "client": [
+    "2.1.220"
+  ],
+  "runs": 60,
+  "invalid": 0,
+  "spentUsd": 1.41,
+  "byArm": {
+    "sin-kds": {
+      "n": 12,
+      "allPassed": 11,
+      "score": 0.996,
+      "shared": 0.993,
+      "functional": 1,
+      "defects": 0.08,
+      "axeNodes": 0,
+      "betweenScreens": 0.39,
+      "betweenRuns": 0.612,
+      "costUsd": 0.0205,
+      "seconds": 111,
+      "turns": 12.6,
+      "inputTokens": 313289,
+      "outputTokens": 23601,
+      "cssBytes": 3865,
+      "rawColors": 26.8,
+      "withUnknownApi": 0,
+      "skillUsed": 0,
+      "verifierUsed": 0,
+      "verifierEndedClean": 0
+    },
+    "kds-propuesta": {
+      "n": 12,
+      "allPassed": 12,
+      "score": 1,
+      "shared": 1,
+      "functional": 1,
+      "defects": 0,
+      "axeNodes": 0,
+      "betweenScreens": 0.702,
+      "betweenRuns": 0.838,
+      "costUsd": 0.0164,
+      "seconds": 90,
+      "turns": 13.5,
+      "inputTokens": 331356,
+      "outputTokens": 15565,
+      "cssBytes": 861,
+      "rawColors": 0,
+      "withUnknownApi": 0,
+      "skillUsed": 12,
+      "verifierUsed": 12,
+      "verifierEndedClean": 11
+    },
+    "kds-actual": {
+      "n": 12,
+      "allPassed": 12,
+      "score": 1,
+      "shared": 1,
+      "functional": 1,
+      "defects": 0,
+      "axeNodes": 0,
+      "betweenScreens": 0.711,
+      "betweenRuns": 0.89,
+      "costUsd": 0.0308,
+      "seconds": 150,
+      "turns": 17.3,
+      "inputTokens": 626439,
+      "outputTokens": 30041,
+      "cssBytes": 2523,
+      "rawColors": 0,
+      "withUnknownApi": 0,
+      "skillUsed": 0,
+      "verifierUsed": 0,
+      "verifierEndedClean": 0
+    },
+    "kds-propuesta-sin-check": {
+      "n": 12,
+      "allPassed": 12,
+      "score": 1,
+      "shared": 1,
+      "functional": 1,
+      "defects": 0,
+      "axeNodes": 0,
+      "betweenScreens": 0.689,
+      "betweenRuns": 0.863,
+      "costUsd": 0.0178,
+      "seconds": 96,
+      "turns": 14.6,
+      "inputTokens": 352446,
+      "outputTokens": 17401,
+      "cssBytes": 1186,
+      "rawColors": 0,
+      "withUnknownApi": 0,
+      "skillUsed": 12,
+      "verifierUsed": 0,
+      "verifierEndedClean": 0
+    },
+    "kds-actual-skills": {
+      "n": 12,
+      "allPassed": 4,
+      "score": 0.955,
+      "shared": 0.931,
+      "functional": 1,
+      "defects": 0.83,
+      "axeNodes": 0.33,
+      "betweenScreens": 0.689,
+      "betweenRuns": 0.792,
+      "costUsd": 0.032,
+      "seconds": 151,
+      "turns": 21.7,
+      "inputTokens": 786261,
+      "outputTokens": 29469,
+      "cssBytes": 2312,
+      "rawColors": 0,
+      "withUnknownApi": 0,
+      "skillUsed": 2,
+      "verifierUsed": 0,
+      "verifierEndedClean": 0
+    }
+  },
+  "byCase": {
+    "formulario": {
+      "sin-kds": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-propuesta": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-propuesta-sin-check": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual-skills": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "tabla": {
+      "sin-kds": [
+        1,
+        0.947,
+        1,
+        1
+      ],
+      "kds-propuesta": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-propuesta-sin-check": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual-skills": [
+        0.947,
+        0.895,
+        0.895,
+        0.947
+      ]
+    },
+    "migracion": {
+      "sin-kds": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-propuesta": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-propuesta-sin-check": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kds-actual-skills": [
+        0.944,
+        0.944,
+        0.944,
+        0.944
+      ]
+    }
+  },
+  "comparisons": {
+    "kds-actual − sin-kds": {
+      "score": {
+        "diff": 0.0044,
+        "ci95": [
+          0,
+          0.0132
+        ]
+      },
+      "shared": {
+        "diff": 0.0069,
+        "ci95": [
+          0,
+          0.0208
+        ]
+      },
+      "functional": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "costUsd": {
+        "diff": 0.0103,
+        "ci95": [
+          0.007,
+          0.014
+        ]
+      },
+      "seconds": {
+        "diff": 38.5833,
+        "ci95": [
+          27,
+          50.5833
+        ]
+      },
+      "cssBytes": {
+        "diff": -1342.25,
+        "ci95": [
+          -1537.3333,
+          -1144.4167
+        ]
+      }
+    },
+    "kds-actual-skills − kds-actual": {
+      "score": {
+        "diff": -0.0448,
+        "ci95": [
+          -0.0536,
+          -0.0361
+        ]
+      },
+      "shared": {
+        "diff": -0.0694,
+        "ci95": [
+          -0.0833,
+          -0.0556
+        ]
+      },
+      "functional": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "costUsd": {
+        "diff": 0.0012,
+        "ci95": [
+          -0.0034,
+          0.0056
+        ]
+      },
+      "seconds": {
+        "diff": 1.1667,
+        "ci95": [
+          -13.4167,
+          16.25
+        ]
+      },
+      "cssBytes": {
+        "diff": -210.3333,
+        "ci95": [
+          -587.5,
+          113.0833
+        ]
+      }
+    },
+    "kds-propuesta − sin-kds": {
+      "score": {
+        "diff": 0.0044,
+        "ci95": [
+          0,
+          0.0132
+        ]
+      },
+      "shared": {
+        "diff": 0.0069,
+        "ci95": [
+          0,
+          0.0208
+        ]
+      },
+      "functional": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "costUsd": {
+        "diff": -0.0041,
+        "ci95": [
+          -0.0073,
+          -0.0007
+        ]
+      },
+      "seconds": {
+        "diff": -21.4167,
+        "ci95": [
+          -33.1667,
+          -9.4167
+        ]
+      },
+      "cssBytes": {
+        "diff": -3004.3333,
+        "ci95": [
+          -3243.1667,
+          -2760.3333
+        ]
+      }
+    },
+    "kds-propuesta − kds-actual": {
+      "score": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "functional": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "costUsd": {
+        "diff": -0.0144,
+        "ci95": [
+          -0.0188,
+          -0.0102
+        ]
+      },
+      "seconds": {
+        "diff": -60,
+        "ci95": [
+          -73.3333,
+          -47.0833
+        ]
+      },
+      "cssBytes": {
+        "diff": -1662.0833,
+        "ci95": [
+          -1908.1667,
+          -1410.1667
+        ]
+      }
+    },
+    "kds-propuesta − kds-propuesta-sin-check": {
+      "score": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "functional": {
+        "diff": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "costUsd": {
+        "diff": -0.0014,
+        "ci95": [
+          -0.0055,
+          0.0028
+        ]
+      },
+      "seconds": {
+        "diff": -6.6667,
+        "ci95": [
+          -21,
+          7.3333
+        ]
+      },
+      "cssBytes": {
+        "diff": -325.9167,
+        "ci95": [
+          -607.0833,
+          -45.1667
+        ]
+      }
+    }
+  },
+  "failures": {
+    "kds-actual-skills": {
+      "migracion · axe en el estado difícil (oscuro)": 4,
+      "tabla · sin palabras partidas a 360 px": 3,
+      "tabla · sin desborde horizontal a 360 px": 3
+    },
+    "sin-kds": {
+      "tabla · sin desborde horizontal a 360 px": 1
+    }
+  }
+}

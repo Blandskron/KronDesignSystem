@@ -1,10 +1,17 @@
 const theme = document.getElementById("theme");
 theme.hidden = false;
+const device = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () =>
+  document.body.dataset.theme === "system"
+    ? device.matches
+    : document.body.dataset.theme === "dark";
+const sync = () => theme.setAttribute("aria-pressed", String(isDark()));
 theme.onclick = () => {
-  const dark = document.body.dataset.theme !== "dark";
-  document.body.dataset.theme = dark ? "dark" : "light";
-  theme.setAttribute("aria-pressed", String(dark));
+  document.body.dataset.theme = isDark() ? "light" : "dark";
+  sync();
 };
+device.addEventListener("change", sync);
+sync();
 const compact = document.getElementById("compact");
 compact.onchange = () =>
   (document.body.dataset.density = compact.checked ? "compact" : "default");

@@ -30,6 +30,28 @@
 .kron .k-table th {
   background: var(--kron-surface);
 }
+/* It is also the containing block, so text hidden inside a cell cannot widen the page. */
+.kron .k-scroll {
+  position: relative;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.kron .k-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.kron .k-scroll > .k-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+.kron .k-scroll > .k-table :is(th, td) {
+  max-inline-size: 22rem;
+  overflow-wrap: break-word;
+}
+/* Without the container nothing can scroll, so long words break instead of widening the page. */
+.kron :where(:not(.k-scroll)) > .k-table :is(.k-button, .k-badge) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .kron .k-dialog {
   background: var(--kron-raised);
   color: var(--kron-text);

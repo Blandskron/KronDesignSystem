@@ -1,98 +1,110 @@
 # KronDesignSystem · By BLANDSKRON
 
-Un sistema de diseño para construir interfaces con HTML y CSS, con o sin framework. La primera alfa incluye 16 fichas de componentes, 13 plantillas y 10 identidades experimentales. El catálogo funciona sin conexión.
+Un sistema de diseño en CSS para construir interfaces con HTML, con o sin framework. Incluye 27 clases, 13 plantillas, 10 marcas experimentales, temas claro y oscuro, y tres densidades. Funciona sin conexión y no exige JavaScript.
 
-[Explorar el sitio](https://blandskron.github.io/KronDesignSystem/) · [Descargar v0.1.0-alpha.1](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.1.0-alpha.1) · [Paquete npm](https://www.npmjs.com/package/@blandskron/design-system) · [Contratos de componentes](docs/COMPONENT_CATALOG.md) · [Pruebas y alcance](docs/VALIDATION.md)
+[Explorar el sitio](https://blandskron.github.io/KronDesignSystem/) · [Catálogo en vivo](https://blandskron.github.io/KronDesignSystem/showcase/) · [Componentes](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/COMPONENT_CATALOG.md) · [Descargar 0.2.0](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.0) · [Cambios](https://github.com/Blandskron/KronDesignSystem/blob/main/CHANGELOG.md)
 
-![Catálogo en modo claro con la marca KronFlow, selector de densidad y variantes de botones](docs/images/catalogo.png)
+![Catálogo en modo claro con la marca KronFlow, selector de densidad y variantes de botones](https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/images/catalogo.png)
 
-## Empezar con npm
-
-Fija la versión para reproducir la primera entrega. Las API de esta alfa pueden cambiar.
+## Empezar
 
 ```sh
-npm install --save-exact @blandskron/design-system@0.1.0-alpha.1
+npm install https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/blandskron-design-system-0.2.0.tgz
 ```
 
-Si tu aplicación usa un empaquetador, importa la hoja en el punto de entrada.
+O desde el registro de npm, con el mismo contenido.
+
+```sh
+npm install --save-exact @blandskron/design-system@0.2.0
+```
+
+Importa la hoja en el punto de entrada de tu aplicación.
 
 ```js
 import "@blandskron/design-system/kron.css";
 ```
 
-Coloca la clase `.kron` en el contenedor de la interfaz. En React usa `className` en lugar de `class`.
+Pon la clase `kron` en `html`, una sola vez, y usa HTML nativo con las clases `k-*`. En React usa `className`.
 
 ```html
-<main class="kron" data-theme="light" data-brand="kronflow" data-density="default">
-  <section class="k-card k-stack">
-    <h1>Preferencias</h1>
-    <label class="k-field">
-      Nombre del equipo
-      <input class="k-input" name="team" autocomplete="organization">
-    </label>
-    <div class="k-row">
-      <button type="button" class="k-button">Guardar</button>
-      <button type="button" class="k-button" data-variant="secondary">Cancelar</button>
-    </div>
-  </section>
-</main>
+<html lang="es" class="kron" data-theme="system" data-brand="kronflow">
+  <body>
+    <main class="k-container k-stack">
+      <h1>Preferencias</h1>
+      <form class="k-card k-stack">
+        <label class="k-field">
+          Nombre del equipo
+          <input class="k-input" name="team" autocomplete="organization">
+        </label>
+        <label class="k-choice">
+          <input class="k-check" type="checkbox" role="switch" name="alerts"> Avisos por correo
+        </label>
+        <div class="k-row">
+          <button class="k-button">Guardar</button>
+          <button type="button" class="k-button" data-variant="secondary">Cancelar</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
 ```
 
-La aplicación controla las acciones de los botones. Para cargar solo KronFlow, sustituye la hoja completa por `@blandskron/design-system/core.css` y `@blandskron/design-system/brands/kronflow.css`, en ese orden.
+Las acciones, la validación y los diálogos los programa tu aplicación. Cada pieza, con su ejemplo y sus opciones, está en [Componentes](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/COMPONENT_CATALOG.md).
 
-## Usar HTML sin Node ni conexión
+## Tema, densidad y marca
 
-1. Descarga [el ZIP de la distribución](https://github.com/Blandskron/KronDesignSystem/releases/download/v0.1.0-alpha.1/kds-static-0.1.0-alpha.1.zip) y descomprímelo.
-2. Abre `showcase/index.html` para copiar ejemplos. Explora `templates/index.html` y `examples/index.html` para ver páginas compuestas.
-3. Copia la carpeta `dist/` completa junto a tu HTML, incluyendo las fuentes e iconos. Añade la hoja al `head` y utiliza el marcado anterior.
-
-```html
-<link rel="stylesheet" href="./dist/kron.css">
-<!-- Opcional para pestañas, ayuda contextual y búsqueda de acciones -->
-<script defer src="./dist/interactions.js"></script>
-```
-
-## Temas, densidad y marca
-
-Modifica los atributos en la misma raíz `.kron`. El catálogo permite probar las combinaciones antes de integrarlas.
+Son atributos de la misma raíz.
 
 | Atributo | Opciones |
 | --- | --- |
-| `data-theme` | `light` o `dark` |
+| `data-theme` | `system` sigue al dispositivo. `light` y `dark` lo fijan. Sin el atributo, el tema es claro. |
 | `data-density` | `compact` (36 px), `default` (44 px) o `comfortable` (52 px) |
 | `data-brand` | `krondesignsystem`, `blandskron`, `kronflow`, `kroncode`, `krondocs`, `kronshield`, `kronlearn`, `kronplan`, `kronforge` o `kroniam` |
 
-### KronLearn en modo oscuro
+Para cargar una sola marca, sustituye `kron.css` por `core.css` y `brands/kronflow.css`, en ese orden. Los colores, espacios y tipografías están en [Tokens](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/DESIGN_TOKENS.md).
 
-La paleta separa el color de marca de los estados de éxito, advertencia y error. Para personalizar componentes propios utiliza los [tokens semánticos](docs/DESIGN_TOKENS.md).
+![Paleta oscura de KronLearn con superficies, texto, acentos violetas y colores de estado](https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/images/tokens.png)
 
-![Paleta oscura de KronLearn con superficies, texto, acentos violetas y colores de estado](docs/images/tokens.png)
+## Con agentes de código
 
-<details>
-<summary>Ver formularios, mensajes, navegación y tarjetas con densidad compacta</summary>
+El paquete trae una guía breve con la clase de cada pieza y los errores frecuentes. Este comando la copia donde la leen Claude Code, Codex y Gemini CLI.
 
-![Ejemplos de controles y tarjetas de KronLearn en modo oscuro](docs/images/controles.png)
+```sh
+npx @blandskron/design-system skill
+```
 
-</details>
+Las [mediciones](https://github.com/Blandskron/KronDesignSystem/blob/main/evals/README.md) comparan agentes con y sin KDS, y se pueden repetir.
 
-## Desarrollar y validar
+## Sin Node ni conexión
 
-Con Node 24, npm y uv, ejecuta desde la raíz del repositorio los siguientes comandos.
+1. Descarga [el ZIP](https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/kds-static-0.2.0.zip) y descomprímelo.
+2. Abre `showcase/index.html` para copiar ejemplos.
+3. Copia la carpeta `dist/` completa junto a tu HTML, con sus fuentes e iconos.
+
+```html
+<link rel="stylesheet" href="./dist/kron.css">
+<!-- Opcional, para pestañas, ayuda contextual y paleta de comandos -->
+<script defer src="./dist/interactions.js"></script>
+```
+
+## Desarrollar
+
+Con Node 24, npm y uv, desde la raíz del repositorio.
 
 ```sh
 npm ci
-npm run site
-npm run lint
 npm test
+npm run lint
 npm run fixtures
 npx playwright install --with-deps chromium firefox webkit
 npm run browser
+npm run site
 ```
 
-Abre `site/showcase/index.html`. Para regenerar las capturas usa `node scripts/screenshots.mjs` después de compilar. Consulta las [integraciones](docs/INTEGRATION.md), la [arquitectura](ARCHITECTURE.md), las [instrucciones para agentes](AGENTS.md) y la [guía de contribución](CONTRIBUTING.md).
+Consulta la [arquitectura](https://github.com/Blandskron/KronDesignSystem/blob/main/ARCHITECTURE.md), la [guía de contribución](https://github.com/Blandskron/KronDesignSystem/blob/main/CONTRIBUTING.md) y las [instrucciones para agentes](https://github.com/Blandskron/KronDesignSystem/blob/main/AGENTS.md).
 
-## Alcance de la primera entrega
+## Estado
 
-Esta versión cierra el primer hito experimental. Las pruebas automáticas no acreditan conformidad WCAG. La revisión manual, las pruebas en WebView y la aprobación de identidades siguen en el [roadmap](docs/ROADMAP.md).
+Es una versión previa a la 1.0, y una versión menor puede cambiar la API. Las pruebas automáticas cubren contraste y estados en las 10 marcas, y no acreditan conformidad WCAG. Falta la revisión con lector de pantalla, la prueba en aplicaciones móviles y la aprobación de cada marca. El plan está en el [roadmap](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/ROADMAP.md) y las pruebas, en [Validación](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/VALIDATION.md).
 
-[Licencia MIT](LICENSE) · [Atribuciones](THIRD_PARTY_NOTICES.md) · [Seguridad](SECURITY.md)
+[Licencia MIT](https://github.com/Blandskron/KronDesignSystem/blob/main/LICENSE) · [Atribuciones](https://github.com/Blandskron/KronDesignSystem/blob/main/THIRD_PARTY_NOTICES.md) · [Seguridad](https://github.com/Blandskron/KronDesignSystem/blob/main/SECURITY.md)
