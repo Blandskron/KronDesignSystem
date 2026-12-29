@@ -9,13 +9,13 @@ Un sistema de diseño en CSS para construir interfaces con HTML, con o sin frame
 ## Empezar
 
 ```sh
-npm install --save-exact @blandskron/design-system@0.2.0
+npm install https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/blandskron-design-system-0.2.0.tgz
 ```
 
-También se puede instalar desde GitHub, con el mismo contenido.
+O desde el registro de npm, con el mismo contenido.
 
 ```sh
-npm install https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/blandskron-design-system-0.2.0.tgz
+npm install --save-exact @blandskron/design-system@0.2.0
 ```
 
 Importa la hoja en el punto de entrada de tu aplicación.

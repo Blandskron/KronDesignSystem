@@ -3,6 +3,7 @@
 //   npx @blandskron/design-system skill [--client claude|codex|gemini]
 import { cpSync, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const NAME = "kron-design-system";
 const FOLDERS = { claude: ".claude/skills", codex: ".agents/skills", gemini: ".agents/skills" };
@@ -12,7 +13,7 @@ if (!valid) {
   console.error("Uso: npx @blandskron/design-system skill [--client claude|codex|gemini]");
   process.exit(2);
 }
-const source = path.join(import.meta.dirname, "../skills", NAME);
+const source = fileURLToPath(new URL(`../skills/${NAME}`, import.meta.url));
 const guide = readFileSync(path.join(source, "SKILL.md"), "utf8");
 for (const folder of new Set(client ? [FOLDERS[client]] : Object.values(FOLDERS))) {
   const target = path.join(folder, NAME);
