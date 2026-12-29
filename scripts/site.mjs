@@ -13,3 +13,5 @@ for (const item of [
   "THIRD_PARTY_NOTICES.md",
 ])
   cpSync(item, "site/" + item, { recursive: true });
+// Los agentes buscan este archivo en la raíz del sitio.
+cpSync("dist/llms.txt", "site/llms.txt");

@@ -4,11 +4,11 @@ Inventario y evaluación de cada skill, instrucción y herramienta que KDS ofrec
 
 ## Conclusión
 
-**Los doce skills actuales no se justifican.** Ante peticiones naturales, el agente solo abre cuatro. Con los doce instalados fallaron 9 de 12 entregas, y ninguna con solo el paquete. Sus descripciones no dicen cuándo usarlos y sus documentos no dan la solución concreta.
+**Los doce skills del repositorio no se justifican.** Ante peticiones naturales, el agente solo abre cuatro. Con los doce instalados fallaron 9 de 12 entregas, y ninguna con solo el paquete. Sus descripciones no dicen cuándo usarlos y sus documentos no dan la solución concreta.
 
-**Un skill breve sí cambia el resultado.** El prototipo nombra la clase de cada pieza, se activó siempre y redujo el costo a la mitad. Todavía no se puede publicar, porque enseña también los defectos de KDS. Primero hay que corregir el interruptor.
+**Un skill breve sí cambia el resultado.** El prototipo nombraba la clase de cada pieza, se activó siempre y redujo el costo a la mitad, pero también enseñaba los defectos de KDS. La 0.2.0 los corrige y lo incluye en el paquete. Sus 12 entregas quedaron sin fallos y cada una costó 46 % menos que con la 0.1.
 
-**El verificador sirve para auditar.** Encontró defectos reales en tres portadas públicas. En la medición con agentes no provocó ninguna corrección, así que su lugar en ese flujo está por demostrar.
+**El verificador sirve para auditar.** Encontró defectos reales en tres portadas públicas. En la medición con agentes no provocó ninguna corrección, así que su lugar en ese flujo está por demostrar y la 0.2.0 no lo incluye.
 
 Son datos de un solo modelo. Orientan qué construir y no permiten anunciar una mejora.
 
@@ -55,15 +55,15 @@ Los nombres `kron-design-system`, `kron-branding` y `ui-ux-pro-max` también exi
 
 Entregas sin ningún fallo y costo medio de cada una, en centavos de dólar. Cada casilla resume cuatro ejecuciones de Claude Haiku 5.5. El detalle y los intervalos están en las [mediciones](../evals/README.md#resultados-del-29-de-diciembre-de-2026).
 
-| Flujo | Sin KDS | KDS actual | KDS actual y 12 skills | Propuesta |
-|---|--:|--:|--:|--:|
-| Interfaz nueva, un formulario | 4 de 4 · 1,3 ¢ | 4 de 4 · 2,2 ¢ | 3 de 4 · 3,1 ¢ | 1 de 4 · 1,4 ¢ |
-| Datos densos, tabla con borrado | 3 de 4 · 3,4 ¢ | 4 de 4 · 4,4 ¢ | 0 de 4 · 4,1 ¢ | 4 de 4 · 1,6 ¢ |
-| Migración de una pantalla heredada | 4 de 4 · 1,5 ¢ | 4 de 4 · 2,6 ¢ | 0 de 4 · 2,4 ¢ | 4 de 4 · 1,9 ¢ |
+| Flujo | Sin KDS | KDS 0.1 | KDS 0.1 y 12 skills | Prototipo | KDS 0.2.0 |
+|---|--:|--:|--:|--:|--:|
+| Interfaz nueva, un formulario | 4 de 4 · 1,3 ¢ | 4 de 4 · 2,2 ¢ | 3 de 4 · 3,1 ¢ | 1 de 4 · 1,4 ¢ | 4 de 4 · 1,2 ¢ |
+| Datos densos, tabla con borrado | 3 de 4 · 3,4 ¢ | 4 de 4 · 4,4 ¢ | 0 de 4 · 4,1 ¢ | 4 de 4 · 1,6 ¢ | 4 de 4 · 2,0 ¢ |
+| Migración de una pantalla heredada | 4 de 4 · 1,5 ¢ | 4 de 4 · 2,6 ¢ | 0 de 4 · 2,4 ¢ | 4 de 4 · 1,9 ¢ | 4 de 4 · 1,8 ¢ |
 
-La propuesta cuesta menos en los tres flujos y falla solo en el interruptor. Los 12 skills no mejoraron ninguno.
+La 0.2.0 cuesta menos que la 0.1 en los tres flujos y no falló en ninguno. Frente a trabajar sin KDS ahorra en el formulario y la tabla, y gasta algo más en la migración. El prototipo fallaba solo en el interruptor. Los 12 skills no mejoraron ningún flujo.
 
-**Recuperación ante errores.** Las 60 ejecuciones terminaron con una página. Cuando la primera llamada al verificador falló por la carpeta, el agente la corrigió solo en los cinco casos y gastó un turno más. Los permisos rechazaron 4,7 órdenes por entrega con los 12 skills, 2,8 con solo el paquete y 0,8 con la propuesta.
+**Recuperación ante errores.** Las 72 ejecuciones terminaron con una página. Cuando la primera llamada al verificador falló por la carpeta, el agente la corrigió solo en los cinco casos y gastó un turno más. Los permisos rechazaron 4,7 órdenes por entrega con los 12 skills, 2,8 con solo el paquete, 0,8 con el prototipo y 1,2 con la 0.2.0.
 
 La adaptación de marca y la optimización de componentes no se midieron con agentes. La auditoría de calidad se probó con el verificador sobre [siete páginas públicas](ECOSYSTEM_VALIDATION.md#primera-auditoría-de-calidad).
 
@@ -73,7 +73,7 @@ Son las tres piezas de `evals/agentic/propuesta`. Las dos primeras llegaron a la
 
 | Pieza | Qué aporta | Costo | Qué se midió | Decisión |
 |---|---|---|---|---|
-| **Skill de consumo** | Un inicio listo para copiar, la clase de cada pieza y los errores frecuentes | 3,2 KB al usarlo y 0,3 KB por conversación | Se activó en las 24 entregas. El costo bajó 47 % frente a la versión actual y el CSS a mano, 66 %. | **Publicado** en la 0.2.0, con el interruptor corregido y sin el verificador |
+| **Skill de consumo** | Un inicio listo para copiar, la clase de cada pieza y los errores frecuentes | 3,2 KB al usarlo y 0,3 KB por conversación | Se activó en las 24 entregas del prototipo y en las 12 de la 0.2.0. | **Publicado** en la 0.2.0, con el interruptor corregido y sin el verificador |
 | **Hoja corregida** | Arregla A-01, A-03 y A-05. Agrega botón de peligro, error de campo, texto secundario y contenedor de tabla. | 1 KB más de CSS | Ninguna de sus 8 tablas desbordó ni partió palabras. | **En el núcleo** desde la 0.2.0 |
 | **Verificador** | Abre la página en claro, oscuro y a 360 px, y dice qué falla y dónde | Una o dos llamadas por entrega | No provocó ninguna corrección. En 5 de 12 entregas la primera llamada falló porque el agente estaba en otra carpeta. En cambio, encontró defectos reales en tres portadas públicas y sirvió de diagnóstico en una migración. | **Construir** en KDS-34 para auditorías. KDS-35 decide si sigue en el flujo del agente. |
 

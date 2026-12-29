@@ -6,3 +6,9 @@ Versionar fuentes, lockfile, ejemplos y pruebas. Generar dist, site y fixtures r
 
 ADR 003 · Interacción
 Preferir button, input, dialog, details y eventos DOM. Conservar control de estado, i18n y datos en el host. Para un nuevo elemento personalizado exigir una necesidad de encapsulación y una alternativa sin JavaScript.
+
+ADR 004 · Contratos
+Aplicada en la 0.2.0. Cada componente tiene una ficha en components/contracts.mjs con sus clases, opciones, ejemplo y errores frecuentes. De ahí se generan el catálogo escrito, dist/contracts.json y dist/llms.txt. npm test falla si el CSS y las fichas no coinciden.
+
+ADR 005 · Guía para agentes
+Aplicada en la 0.2.0. El paquete lleva un solo skill de consumo en skills y un comando que lo copia al proyecto. Los skills de .agents son para mantener este repositorio y no se publican. Las mediciones están en evals.

@@ -74,7 +74,7 @@ export function summarize(rows, invalid = 0, spent = null) {
     arms[a] && arms[b]
       ? Object.fromEntries(Object.entries(measures).map(([k, f]) => [k, { diff: round(mean(arms[a].map(f)) - mean(arms[b].map(f)), 4), ci95: interval(arms[a], arms[b], f) }]))
       : null;
-  const pairs = [["kds-actual", "sin-kds"], ["kds-actual-skills", "kds-actual"], ["kds-propuesta", "sin-kds"], ["kds-propuesta", "kds-actual"], ["kds-propuesta", "kds-propuesta-sin-check"]];
+  const pairs = [["kds-actual", "sin-kds"], ["kds-actual-skills", "kds-actual"], ["kds-propuesta", "sin-kds"], ["kds-propuesta", "kds-actual"], ["kds-propuesta", "kds-propuesta-sin-check"], ["kds-nueva", "kds-actual"], ["kds-nueva", "sin-kds"]];
   return {
     schema: "kds-agentic/1",
     model: [...new Set(rows.map((r) => r.model))],

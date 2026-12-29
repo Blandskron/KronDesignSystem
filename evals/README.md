@@ -5,6 +5,7 @@ Aquí se comprueba con datos si KronDesignSystem ayuda a construir mejores inter
 | Pregunta | Comando | Costo |
 |---|---|---|
 | ¿Siguen abiertos los defectos de la [auditoría](../docs/AUDIT.md)? | `node evals/defects.mjs` | Gratis, unos segundos |
+| ¿Qué cambia en los productos que ya usan KDS? | `node evals/consumers.mjs <página.html>...` | Gratis, unos segundos por página |
 | ¿Qué guía recibe Claude Code al arrancar? | `node evals/client-context.mjs` | Gratis, un servidor local responde en lugar del modelo |
 | ¿Es fiable el evaluador? | `node evals/agentic/selftest.mjs` | Gratis, unos 20 segundos |
 | ¿Entrega mejores páginas un agente con KDS? | `node evals/agentic/run.mjs` | Consume tu cuenta de Claude |
@@ -12,27 +13,28 @@ Aquí se comprueba con datos si KronDesignSystem ayuda a construir mejores inter
 
 ## Resultados del 29 de diciembre de 2026
 
-Claude Haiku 5.5 resolvió tres tareas, cuatro veces en cada condición. Son 60 páginas y US$1,41. Es una señal y no una prueba, porque faltan un segundo modelo y más repeticiones para [afirmar una mejora](#cuándo-se-puede-decir-que-algo-mejora).
+Claude Haiku 5.5 resolvió tres tareas, cuatro veces en cada condición. Son 72 páginas y US$1,61. Es una señal y no una prueba, porque faltan un segundo modelo y más repeticiones para [afirmar una mejora](#cuándo-se-puede-decir-que-algo-mejora).
 
-- **KDS da consistencia.** Dos pantallas distintas comparten cerca del 70 % de sus valores visuales con KDS y el 39 % sin él.
+- **KDS da consistencia.** Dos pantallas distintas comparten entre el 69 y el 78 % de sus valores visuales con KDS, y el 39 % sin él.
 - **No sube la calidad medida de cada página.** Sin KDS el puntaje ya es de 99,6 %.
-- **Hoy encarece el trabajo.** Con solo el paquete, cada entrega cuesta 50 % más que sin KDS y tarda 35 % más. El agente abre los archivos del paquete unas siete veces, porque ningún documento lista las clases.
+- **La 0.1 encarecía el trabajo.** Con solo el paquete, cada entrega costaba 50 % más que sin KDS y tardaba 35 % más. El agente abría los archivos del paquete unas siete veces, porque ningún documento lista las clases.
+- **Con la 0.2.0 cada entrega cuesta 46 % menos que con la 0.1.** Pasa de 3,1 a 1,7 centavos de dólar y de 150 a 96 segundos, con un tercio del CSS escrito a mano. Las 12 entregas quedaron sin fallos.
+- **El prototipo de esa guía ahorraba lo mismo, pero fallaba.** 3 de sus 4 formularios mostraron una casilla donde se pidió un interruptor. La 0.2.0 dibuja el interruptor.
 - **Los 12 skills empeoran el resultado.** 9 de 12 entregas tuvieron algún fallo, frente a ninguna con solo el paquete.
-- **Un skill breve reduce el costo a la mitad.** Pasa de 3,1 a 1,6 centavos de dólar, con un tercio del CSS escrito a mano. En cambio, 3 de sus 4 formularios mostraron una casilla donde se pidió un interruptor, así que parte de ese ahorro es trabajo que no hizo.
-- **El verificador no provocó ninguna corrección.** Las 12 páginas estaban limpias en su primera revisión.
+- **El verificador no provocó ninguna corrección.** Las 12 páginas estaban limpias en su primera revisión. Por eso no se incluyó en la 0.2.0.
 
-| | Sin KDS | KDS actual | KDS actual y 12 skills | Propuesta | Propuesta sin verificador |
-|---|--:|--:|--:|--:|--:|
-| Entregas sin ningún fallo | 11 de 12 | 12 de 12 | 3 de 12 | 9 de 12 | 8 de 12 |
-| Puntaje medio | 99,6 % | 100,0 % | 95,1 % | 98,7 % | 98,2 % |
-| Parecido entre pantallas distintas | 39 % | 71 % | 69 % | 70 % | 69 % |
-| Costo por entrega | US$0,021 | US$0,031 | US$0,032 | US$0,016 | US$0,018 |
-| Tiempo por entrega | 111 s | 150 s | 151 s | 90 s | 96 s |
-| Turnos | 12,6 | 17,3 | 21,7 | 13,5 | 14,6 |
-| Tokens de entrada | 313 mil | 626 mil | 786 mil | 331 mil | 352 mil |
-| CSS escrito a mano | 3,9 KB | 2,5 KB | 2,3 KB | 0,9 KB | 1,2 KB |
-| Colores fijos | 26,8 | 0 | 0 | 0 | 0 |
-| Consultas a los archivos del paquete | — | 6,8 | 7,3 | 4,2 | 3,7 |
+| | Sin KDS | KDS 0.1 | KDS 0.1 y 12 skills | Prototipo | Prototipo sin verificador | KDS 0.2.0 |
+|---|--:|--:|--:|--:|--:|--:|
+| Entregas sin ningún fallo | 11 de 12 | 12 de 12 | 3 de 12 | 9 de 12 | 8 de 12 | 12 de 12 |
+| Puntaje medio | 99,6 % | 100,0 % | 95,1 % | 98,7 % | 98,2 % | 100,0 % |
+| Parecido entre pantallas distintas | 39 % | 71 % | 69 % | 70 % | 69 % | 78 % |
+| Costo por entrega | US$0,021 | US$0,031 | US$0,032 | US$0,016 | US$0,018 | US$0,017 |
+| Tiempo por entrega | 111 s | 150 s | 151 s | 90 s | 96 s | 96 s |
+| Turnos | 12,6 | 17,3 | 21,7 | 13,5 | 14,6 | 13,9 |
+| Tokens de entrada | 313 mil | 626 mil | 786 mil | 331 mil | 352 mil | 316 mil |
+| CSS escrito a mano | 3,9 KB | 2,5 KB | 2,3 KB | 0,9 KB | 1,2 KB | 0,8 KB |
+| Colores fijos | 26,8 | 0 | 0 | 0 | 0 | 0 |
+| Consultas a los archivos del paquete | — | 6,8 | 7,3 | 4,2 | 3,7 | 5,2 |
 
 ### Diferencias
 
@@ -40,24 +42,28 @@ Entre paréntesis, el intervalo de 95 %. Si incluye el cero, la diferencia puede
 
 | Comparación | Puntaje | Costo, centavos de dólar | Segundos | CSS a mano, bytes |
 |---|--:|--:|--:|--:|
-| KDS actual frente a sin KDS | +0,4 (0,0 a +1,3) | +1,0 (+0,7 a +1,4) | +39 (+27 a +51) | −1.342 (−1.537 a −1.144) |
-| Añadir los 12 skills | −4,9 (−6,2 a −4,0) | +0,1 (−0,3 a +0,6) | +1 (−13 a +16) | −210 (−588 a +113) |
-| Propuesta frente a KDS actual | −1,3 (−1,8 a −0,4) | −1,4 (−1,9 a −1,0) | −60 (−73 a −47) | −1.662 (−1.908 a −1.410) |
-| Propuesta frente a sin KDS | −0,9 (−1,8 a +0,4) | −0,4 (−0,7 a −0,1) | −21 (−33 a −9) | −3.004 (−3.243 a −2.760) |
-| Añadir el verificador | +0,4 (0,0 a +1,3) | −0,1 (−0,5 a +0,3) | −7 (−21 a +7) | −326 (−607 a −45) |
+| KDS 0.1 frente a sin KDS | +0,4 (0,0 a +1,3) | +1,0 (+0,7 a +1,4) | +39 (+27 a +51) | −1.342 (−1.537 a −1.144) |
+| Añadir los 12 skills a la 0.1 | −4,9 (−6,2 a −4,0) | +0,1 (−0,3 a +0,6) | +1 (−13 a +16) | −210 (−588 a +113) |
+| Prototipo frente a KDS 0.1 | −1,3 (−1,8 a −0,4) | −1,4 (−1,9 a −1,0) | −60 (−73 a −47) | −1.662 (−1.908 a −1.410) |
+| Prototipo frente a sin KDS | −0,9 (−1,8 a +0,4) | −0,4 (−0,7 a −0,1) | −21 (−33 a −9) | −3.004 (−3.243 a −2.760) |
+| Añadir el verificador al prototipo | +0,4 (0,0 a +1,3) | −0,1 (−0,5 a +0,3) | −7 (−21 a +7) | −326 (−607 a −45) |
+| KDS 0.2.0 frente a KDS 0.1 | 0,0 (0,0 a 0,0) | −1,4 (−1,8 a −1,1) | −54 (−65 a −41) | −1.711 (−1.872 a −1.549) |
+| KDS 0.2.0 frente a sin KDS | +0,4 (0,0 a +1,3) | −0,4 (−0,6 a −0,1) | −15 (−26 a −3) | −3.053 (−3.194 a −2.899) |
 
 ### Por qué fallaron
 
+La 0.2.0 corrigió estas cuatro causas y ninguna de sus 12 entregas repitió el fallo.
+
 | Fallo | Dónde | Causa | Tarea |
 |---|---|---|---|
-| La página se ensancha en el celular | 3 de 4 tablas con los 12 skills y 1 sin KDS | El nombre oculto de cada botón de la fila se sale del contenedor desplazable. KDS no ofrece ese contenedor ni una clase para texto oculto. | KDS-23, KDS-43 |
-| Palabras partidas en el celular | 3 de 4 tablas con los 12 skills | `.kron` permite cortar palabras en cualquier punto, y las columnas se encogen hasta partirlas. | KDS-23 |
+| La página se ensancha en el celular | 3 de 4 tablas con los 12 skills y 1 sin KDS | El nombre oculto de cada botón de la fila se sale del contenedor desplazable. La 0.1 no ofrecía ese contenedor ni una clase para texto oculto. | KDS-23, KDS-43 |
+| Palabras partidas en el celular | 3 de 4 tablas con los 12 skills | `.kron` permite cortar palabras en cualquier punto, y las columnas se encogían hasta partirlas. | KDS-23 |
 | Texto poco legible en oscuro | 4 de 4 migraciones con los 12 skills | Usan `--kron-tertiary` sobre una tarjeta. | KDS-21 |
-| Una casilla en lugar de un interruptor | 7 de 8 formularios con la guía propuesta y 1 de 4 con los 12 skills | `.k-check` no distingue el interruptor, y la guía propuesta manda usarla. | KDS-24 |
+| Una casilla en lugar de un interruptor | 7 de 8 formularios con el prototipo y 1 de 4 con los 12 skills | `.k-check` no distinguía el interruptor, y el prototipo mandaba usarla. | KDS-24 |
 
 Con los 12 skills, el agente encontró AGENTS.md en las 12 entregas y leyó `kron-design-system` en 11. De los otros once skills solo abrió dos, `frontend-integration` y `accessibility-wcag`. Leyó más y decidió peor. La guía le dice qué debe tener cada componente, pero no con qué clase lograrlo. En la prueba de activación, [ocho de los doce](../docs/AGENT_CAPABILITIES.md#los-doce-skills) no se abrieron nunca.
 
-Con el evaluador original, sin la comprobación del interruptor, la propuesta tenía 12 de 12 entregas sin fallos. Ese [resumen](results/2026-12-29/agentic-claude-haiku-5-5.evaluador-original.json) se conserva junto a los [datos completos](results/2026-12-29/agentic-claude-haiku-5-5.json).
+Con el evaluador original, sin la comprobación del interruptor, el prototipo tenía 12 de 12 entregas sin fallos. Ese [resumen](results/2026-12-29/agentic-claude-haiku-5-5.evaluador-original.json) se conserva junto a los [datos completos](results/2026-12-29/agentic-claude-haiku-5-5.json).
 
 Antes de los resultados hubo una [ronda exploratoria](results/2026-12-29/exploratoria-claude-haiku-5-5.jsonl) de 15 ejecuciones para afinar el banco. No se usa para concluir nada.
 
@@ -71,13 +77,14 @@ El mismo agente recibe la misma tarea en condiciones que solo difieren en lo que
 |---|---|
 | `sin-kds` | Un proyecto vacío |
 | `kds-actual` | El paquete 0.1.0-alpha.1 tal como está en npm |
-| `kds-actual-skills` | Lo anterior, más los 12 skills, AGENTS.md y los documentos, copiados donde Claude Code los lee. Es el mejor caso de la versión actual. |
-| `kds-propuesta` | El paquete con los defectos corregidos, un solo skill y un verificador |
+| `kds-actual-skills` | Lo anterior, más los 12 skills, AGENTS.md y los documentos, copiados donde Claude Code los lee. Es el mejor caso de la 0.1. |
+| `kds-propuesta` | El prototipo de la auditoría. Los defectos corregidos con parches, un solo skill y un verificador. |
 | `kds-propuesta-sin-check` | Lo mismo sin el verificador, para saber si este aporta |
+| `kds-nueva` | El código de esta carpeta, empaquetado como para npm y con la guía instalada por su propio comando. El 29 de diciembre era la 0.2.0. |
 
 Salvo en `sin-kds`, la petición añade una frase que pide usar el sistema. Los permisos son idénticos en todas.
 
-La propuesta es un prototipo y vive en [agentic/propuesta](agentic/propuesta/SKILL.md). No está en el paquete.
+El prototipo se conserva en [agentic/propuesta](agentic/propuesta/SKILL.md) para poder repetir la comparación. La 0.2.0 publicó su guía, ya corregida, en [skills](../skills/kron-design-system/SKILL.md).
 
 ### Tareas
 
@@ -113,7 +120,7 @@ Necesitas Node 24, los navegadores de Playwright y `claude` con la sesión inici
 ```sh
 npm ci && npm run build
 node evals/agentic/selftest.mjs
-node evals/agentic/run.mjs --runs 10 --budget 4 --out evals/results/2027-01-15
+node evals/agentic/run.mjs --runs 10 --budget 5 --out evals/results/2027-01-15
 ```
 
 | Opción | Para qué sirve | Si no la indicas |
@@ -154,9 +161,11 @@ Genera una hoja con las capturas en orden aleatorio. Las condiciones se muestran
 - **Un modelo y pocas repeticiones.** Los resultados del 29 de diciembre son de Claude Haiku 5.5, con cuatro ejecuciones por tarea y condición. No alcanzan para afirmar una mejora según la regla anterior.
 - **Tareas fáciles para el modelo.** Casi todas las entregas se acercan al puntaje máximo, así que el puntaje distingue poco. KDS-35 añade dos tareas más exigentes.
 - **Tareas propias.** Las escribió quien hizo la auditoría y son de una sola pantalla.
+- **Tareas conocidas.** La 0.2.0 se midió con las mismas tareas que mostraron los defectos. Confirma que se corrigieron, y no dice cómo le irá con tareas nuevas.
+- **Dos ajustes posteriores.** Después de medir la 0.2.0 cambiaron dos reglas de su hoja, la alineación de los campos de una fila y la tabla sin contenedor. Las 12 entregas se volvieron a evaluar con la hoja final y siguen sin fallos.
 - **Ventaja del verificador.** Comparte criterios con el evaluador, como el contraste al pasar el cursor o el desborde. Un buen puntaje con él indica que cumplió esos criterios, no que la página sea mejor en todo.
-- **Un ajuste a la propuesta.** Se corrigió una vez después de la ronda exploratoria. Por eso esa ronda se guarda aparte y no entra en los resultados.
-- **Un ajuste al evaluador.** La comprobación del interruptor se añadió después de ver las capturas. Perjudica a la propuesta. Los resultados del evaluador original se conservan en la misma carpeta.
+- **Un ajuste al prototipo.** Se corrigió una vez después de la ronda exploratoria. Por eso esa ronda se guarda aparte y no entra en los resultados.
+- **Un ajuste al evaluador.** La comprobación del interruptor se añadió después de ver las capturas. Perjudica al prototipo. Los resultados del evaluador original se conservan en la misma carpeta.
 - **Puntos ciegos.** El contraste no se calcula sobre degradados ni imágenes. El foco se compara con capturas y podría señalar por error un indicador que sí se ve.
 
 El diseño adapta el banco de pruebas de KronForge, del mismo titular.
