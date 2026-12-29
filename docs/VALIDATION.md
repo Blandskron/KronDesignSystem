@@ -1,21 +1,22 @@
 # Evidencia · 29 diciembre 2026
 
-Versión 0.2.0, comprobada en Windows 11 x64 con Node 24. Lo que falta está en el [roadmap](ROADMAP.md) y la explicación de cada problema en la [auditoría](AUDIT.md).
+Versión 0.2.1, comprobada en Windows 11 x64 con Node 24. Lo que falta está en el [roadmap](ROADMAP.md) y la explicación de cada problema en la [auditoría](AUDIT.md).
 
 | Qué se comprobó | Resultado | Cómo repetirlo |
 |---|---|---|
-| Compilación, tokens y licencias | 9 de 9 pruebas, con los contratos de las 27 clases y la guía para agentes. | `npm test` |
+| Compilación, tokens y licencias | 10 de 10 pruebas, con los contratos de las 27 clases y la guía para agentes. | `npm test` |
 | Estilo y marcado | Sin errores | `npm run lint` |
 | Integración | Un botón de 44 px en HTML, Django 6.1.4, React, Vue y Angular. Lo que está fuera de `.kron` no cambia. | `npm run fixtures` y `npm run browser` |
 | Navegadores en Windows | 49 de 49 en tres motores. Dos pruebas más se omiten en Firefox y WebKit porque necesitan Chromium. | `npm run browser` |
 | Navegadores en Linux | Los tres motores pasan en CI. | [Ejecuciones de CI](https://github.com/Blandskron/KronDesignSystem/actions) |
 | Accesibilidad automática | axe sin infracciones en el catálogo y en los ejemplos de cada pieza, en claro y oscuro. | `npm run browser` |
 | Contraste en cada estado | Texto a 4,5:1 en reposo, con cursor, con foco y pulsado, en 10 marcas y dos temas. Controles y foco a 3:1. | `npm run browser` |
+| Elemento activo | Su fondo se distingue del de la página en las 10 marcas y los dos temas. En las marcas grises su texto no contrasta menos que el de los demás. | `npm test` |
 | Dependencias | 0 vulnerabilidades | `npm audit` |
-| Archivos publicados | El paquete y el ZIP salen de una copia limpia de la etiqueta. Sus huellas están en `SHA256SUMS.txt`. El paquete de npm es el mismo archivo. | [Versión 0.2.0](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.0) |
-| Tamaño | `kron.css` 4.266 bytes comprimida, 23.584 sin comprimir | `npm test` |
+| Archivos publicados | El paquete y el ZIP salen de una copia limpia de la etiqueta. Sus huellas están en `SHA256SUMS.txt`. El paquete de npm es el mismo archivo. | [Versión 0.2.1](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.1) |
+| Tamaño | `kron.css` 4.328 bytes comprimida, 23.633 sin comprimir | `npm test` |
 | Defectos conocidos | 2 abiertos de 12. Son límites documentados, la raíz anidada y los tokens sin uso interno. | `node evals/defects.mjs` |
-| Consumidores con la hoja nueva | KronIAM, KronRAG y KronPlan no cambian en reposo, a 1280 y 360 px en ambos temas | [Resultado](ECOSYSTEM_VALIDATION.md#compatibilidad-antes-de-publicar) |
+| Consumidores con la hoja nueva | Las portadas de KronIAM y KronPlan no cambian. La de KronRAG solo cambia en oscuro, en los enlaces. | [Resultado](ECOSYSTEM_VALIDATION.md#compatibilidad-antes-de-publicar) |
 | Productos que lo usan | KronDocs, KronIAM, KronRAG, KronPlan y dos proyectos privados | [Ecosistema](ECOSYSTEM_VALIDATION.md) |
 | Efecto en agentes | 72 entregas de un modelo. Las 12 hechas con la 0.2.0 quedaron sin fallos y cada una costó 46 % menos que con la 0.1. Es una señal, no una prueba. | [Mediciones](../evals/README.md) |
 
