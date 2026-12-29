@@ -98,4 +98,25 @@ Resultado de la 0.2.0, a 1280 y 360 px en ambos temas:
 | KronRAG | 0 % | Cambia solo el texto del botón, que ahora se lee |
 | KronPlan | 0 % | No usa ese botón |
 
+Resultado de la 0.2.1, con KronIAM y KronRAG ya en la 0.2.0:
+
+| Página | Claro | Oscuro |
+|---|--:|---|
+| KronIAM | 0 % | 0 % |
+| KronRAG | 0 % | Entre 0,18 y 0,65 %. Los enlaces, antes en gris, se leen mejor. |
+| KronPlan | 0 % | 0 % |
+
 Son las portadas. Las pantallas internas de cada producto se revisan al actualizar su copia, en KDS-47.
+
+## Productos actualizados
+
+El 29 de diciembre de 2026 dos productos pasaron de la 0.1 a la 0.2.0, con un PR a `develop` cada uno. Se compararon sus pantallas internas en móvil y escritorio, en claro y oscuro.
+
+| Producto | Pantallas | Qué cambió |
+|---|--:|---|
+| [KronIAM](https://github.com/Blandskron/KronIAM/pull/15) | 37 | 11 pantallas. En 9, el color de las etiquetas de estado. En 2, el alto del área de texto. |
+| [KronRAG](https://github.com/Blandskron/KronRAG/pull/36) | 25 | 34 de 100 capturas, solo por las etiquetas de estado. |
+
+Ninguna pantalla se desborda y el botón principal ya se lee al pasar el cursor.
+
+La 0.2.1 todavía no está en ninguno. Con ella cambian en KronRAG los menús, las pestañas y los enlaces en oscuro, sin mover nada de sitio. Su contraste mínimo sube de 5,82:1 a 7,70:1.

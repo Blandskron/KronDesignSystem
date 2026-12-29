@@ -2,21 +2,17 @@
 
 Un sistema de diseño en CSS para construir interfaces con HTML, con o sin framework. Incluye 27 clases, 13 plantillas, 10 marcas experimentales, temas claro y oscuro, y tres densidades. Funciona sin conexión y no exige JavaScript.
 
-[Explorar el sitio](https://blandskron.github.io/KronDesignSystem/) · [Catálogo en vivo](https://blandskron.github.io/KronDesignSystem/showcase/) · [Componentes](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/COMPONENT_CATALOG.md) · [Descargar 0.2.0](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.0) · [Cambios](https://github.com/Blandskron/KronDesignSystem/blob/main/CHANGELOG.md)
+[Explorar el sitio](https://blandskron.github.io/KronDesignSystem/) · [Catálogo en vivo](https://blandskron.github.io/KronDesignSystem/showcase/) · [Componentes](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/COMPONENT_CATALOG.md) · [Descargar](https://github.com/Blandskron/KronDesignSystem/releases/latest) · [Cambios](https://github.com/Blandskron/KronDesignSystem/blob/main/CHANGELOG.md)
 
 ![Catálogo en modo claro con la marca KronFlow, selector de densidad y variantes de botones](https://raw.githubusercontent.com/Blandskron/KronDesignSystem/main/docs/images/catalogo.png)
 
 ## Empezar
 
 ```sh
-npm install https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/blandskron-design-system-0.2.0.tgz
+npm install --save-exact @blandskron/design-system@0.2.1
 ```
 
-O desde el registro de npm, con el mismo contenido. Allí `latest` recibe solo versiones sin sufijo.
-
-```sh
-npm install --save-exact @blandskron/design-system@0.2.0
-```
+El mismo archivo está en la [versión 0.2.1 de GitHub](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.1), con su suma para compararlo. En npm, `latest` recibe solo versiones sin sufijo.
 
 Importa la hoja en el punto de entrada de tu aplicación.
 
@@ -77,7 +73,7 @@ Las [mediciones](https://github.com/Blandskron/KronDesignSystem/blob/main/evals/
 
 ## Sin Node ni conexión
 
-1. Descarga [el ZIP](https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.0/kds-static-0.2.0.zip) y descomprímelo.
+1. Descarga [el ZIP](https://github.com/Blandskron/KronDesignSystem/releases/download/v0.2.1/kds-static-0.2.1.zip) y descomprímelo.
 2. Abre `showcase/index.html` para copiar ejemplos.
 3. Copia la carpeta `dist/` completa junto a tu HTML, con sus fuentes e iconos.
 
@@ -104,6 +100,8 @@ npm run site
 Consulta la [arquitectura](https://github.com/Blandskron/KronDesignSystem/blob/main/ARCHITECTURE.md), la [guía de contribución](https://github.com/Blandskron/KronDesignSystem/blob/main/CONTRIBUTING.md) y las [instrucciones para agentes](https://github.com/Blandskron/KronDesignSystem/blob/main/AGENTS.md).
 
 ## Estado
+
+**En pausa desde el 29 de diciembre de 2026, en la 0.2.1.** Solo recibe correcciones y seguridad. El roadmap explica [qué entra y cuándo se retoma](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/ROADMAP.md#en-pausa).
 
 Es una versión previa a la 1.0, y una versión menor puede cambiar la API. Las pruebas automáticas cubren contraste y estados en las 10 marcas, y no acreditan conformidad WCAG. Falta la revisión con lector de pantalla, la prueba en aplicaciones móviles y la aprobación de cada marca. El plan está en el [roadmap](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/ROADMAP.md) y las pruebas, en [Validación](https://github.com/Blandskron/KronDesignSystem/blob/main/docs/VALIDATION.md).
 

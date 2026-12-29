@@ -1,6 +1,8 @@
 # Cambios
 
-## Sin publicar
+## 0.2.1 · 2026-12-29
+
+Corrige el tema oscuro de las marcas grises. No cambia clases ni nombres de tokens. Con esta versión KDS queda en pausa y solo recibe correcciones y seguridad.
 
 ### Corregido
 
