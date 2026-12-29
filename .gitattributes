@@ -1,0 +1,2 @@
+# npm test genera este archivo con saltos LF en cualquier sistema.
+docs/COMPONENT_CATALOG.md text eol=lf
