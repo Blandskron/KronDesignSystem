@@ -67,16 +67,18 @@ export function mix(a, b, t) {
 export function palette(base, t, dark) {
   resolve({ color: { base } });
   const target = dark ? t.white : t.black;
-  const subtle = mix(t.bg, base, 0.08),
-    selected = mix(t.bg, base, 0.14);
+  // Without a hue, a dark base vanishes on a dark page, so a grey brand takes the text color of each theme.
+  const ink = new Set(rgb(base)).size > 1 ? base : t.text;
+  const subtle = mix(t.bg, ink, 0.08),
+    selected = mix(t.bg, ink, 0.14);
   const backgrounds = [t.bg, t.canvas, t.surface, t.raised, subtle, selected];
-  let fg = base;
+  let fg = ink;
   for (
     let i = 1;
     i <= 100 && backgrounds.some((bg) => ratio(fg, bg) < 4.5);
     i++
   )
-    fg = mix(base, target, i / 100);
+    fg = mix(ink, target, i / 100);
   const brand = {
     base,
     foreground: fg,
@@ -85,7 +87,7 @@ export function palette(base, t, dark) {
     focus: fg,
     selected,
     subtle,
-    disabled: mix(base, t.bg, 0.6),
+    disabled: mix(ink, t.bg, 0.6),
   };
   for (const bg of backgrounds)
     for (const c of [fg, brand.hover, brand.active, t.text])
