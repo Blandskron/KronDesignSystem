@@ -52,7 +52,7 @@ const lum = (h) =>
   );
 export const ratio = (a, b) =>
   Math.max(lum(a), lum(b)) / Math.min(lum(a), lum(b));
-function mix(a, b, t) {
+export function mix(a, b, t) {
   return (
     "#" +
     rgb(a)

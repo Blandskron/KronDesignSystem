@@ -1,14 +1,6 @@
 body {
   margin: 0;
 }
-.skip {
-  position: absolute;
-  inset-block-start: -10rem;
-}
-.skip:focus {
-  top: 0;
-  background: var(--kron-bg);
-}
 .top {
   padding: 1rem 3vw;
 }

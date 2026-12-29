@@ -21,7 +21,12 @@
   font-weight: var(--kron-bold);
   cursor: pointer;
   text-decoration: none;
+  overflow-wrap: break-word;
   transition: transform var(--kron-motion) var(--kron-ease);
+}
+.kron textarea.k-input {
+  min-block-size: calc(var(--kron-size) * 2);
+  resize: vertical;
 }
 .kron .k-button[data-variant="secondary"] {
   color: var(--kron-text);
@@ -31,6 +36,11 @@
 .kron .k-button[data-variant="quiet"] {
   color: var(--kron-brand-foreground);
   background: var(--kron-brand-subtle);
+}
+.kron .k-button[data-variant="danger"] {
+  color: var(--kron-error);
+  background: var(--kron-bg);
+  border-color: currentcolor;
 }
 .kron .k-button:enabled:hover,
 .kron a.k-button:hover {
@@ -43,7 +53,10 @@
 .kron .k-button[aria-pressed="true"] {
   background: var(--kron-brand-selected);
   color: var(--kron-brand-active);
-  border-color: currentColor;
+  border-color: currentcolor;
+}
+.kron .k-button[aria-busy="true"] {
+  cursor: progress;
 }
 .kron :is(.k-button, .k-input):disabled {
   opacity: var(--kron-disabled);
@@ -59,6 +72,11 @@
 .kron[data-theme="dark"] .k-icon {
   filter: invert(1);
 }
+@media (prefers-color-scheme: dark) {
+  .kron[data-theme="system"] .k-icon {
+    filter: invert(1);
+  }
+}
 .kron .k-badge,
 .kron .k-avatar {
   display: inline-grid;
@@ -69,6 +87,7 @@
   color: var(--kron-brand-foreground);
   padding: 0.25em 0.75em;
   font-weight: 600;
+  white-space: nowrap;
 }
 .kron .k-avatar {
   inline-size: var(--kron-size);
@@ -85,14 +104,64 @@
   height: 1.2rem;
   vertical-align: middle;
 }
+/* A switch applies at once and a checkbox waits for the form, so they must look different. */
+.kron .k-check[role="switch"] {
+  appearance: none;
+  display: inline-grid;
+  align-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 2px;
+  border: 2px solid var(--kron-control);
+  border-radius: 99px;
+  background: var(--kron-bg);
+}
+.kron .k-check[role="switch"]::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--kron-control);
+}
+.kron .k-check[role="switch"]:checked {
+  justify-content: end;
+  border-color: var(--kron-brand-foreground);
+  background: var(--kron-brand-foreground);
+}
+.kron .k-check[role="switch"]:checked::before {
+  background: var(--kron-bg);
+}
+.kron .k-check[role="switch"]:disabled {
+  opacity: var(--kron-disabled);
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .kron .k-check[role="switch"]::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  .kron .k-check[role="switch"]:checked {
+    border-color: Highlight;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .kron .k-check[role="switch"]:checked::before {
+    background: HighlightText;
+  }
+}
 .kron .k-skeleton {
   display: block;
   background: var(--kron-surface);
   height: 1em;
   border-radius: var(--kron-radius);
 }
-.kron .k-spinner {
+.kron .k-spinner,
+.kron .k-button[aria-busy="true"]::before {
+  content: "";
+  box-sizing: border-box;
   display: inline-block;
+  flex: none;
   width: 1em;
   height: 1em;
   border: 2px solid;
@@ -100,13 +169,17 @@
   border-radius: 50%;
   animation: k-spin 0.8s linear infinite;
 }
+.kron .k-button:has(.k-spinner)::before {
+  content: none;
+}
 @keyframes k-spin {
   to {
     transform: rotate(1turn);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kron .k-spinner {
+  .kron .k-spinner,
+  .kron .k-button[aria-busy="true"]::before {
     animation: none;
   }
 }
