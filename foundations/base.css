@@ -10,13 +10,16 @@
 .kron[data-theme="dark"] {
   color-scheme: dark;
 }
+.kron[data-theme="system"] {
+  color-scheme: light dark;
+}
 .kron[data-density="compact"] {
   --kron-size: var(--kron-compact);
 }
 .kron[data-density="comfortable"] {
   --kron-size: var(--kron-comfortable);
 }
-.kron :where(*, *::before, *::after) {
+.kron :where(*) {
   box-sizing: border-box;
 }
 .kron :focus-visible {
@@ -31,10 +34,11 @@
   color: var(--kron-brand-foreground);
   text-underline-offset: 0.2em;
 }
-.kron a:hover {
+/* :where keeps the specificity low, so a link styled as a button keeps its own color. */
+.kron a:where(:not(.k-button)):hover {
   color: var(--kron-brand-hover);
 }
-.kron a:active {
+.kron a:where(:not(.k-button)):active {
   color: var(--kron-brand-active);
 }
 .kron .k-stack,
@@ -42,6 +46,10 @@
   display: grid;
   gap: var(--kron-space-4);
   min-width: 0;
+}
+/* Without a zero minimum, a wide table inside would widen the whole stack. */
+.kron .k-stack {
+  grid-template-columns: minmax(0, 1fr);
 }
 .kron .k-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -56,6 +64,33 @@
   max-inline-size: 72rem;
   margin-inline: auto;
   padding: var(--kron-space-6);
+}
+.kron .k-muted {
+  color: var(--kron-secondary);
+  font-size: var(--kron-small);
+}
+.kron .k-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* It overlays the page. Pushing the content down would make the next click miss its target. */
+.kron .k-skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -100vw;
+  z-index: var(--kron-overlay);
+  padding: var(--kron-space-3);
+  background: var(--kron-bg);
+}
+.kron .k-skip:focus {
+  inset-inline-start: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .kron {

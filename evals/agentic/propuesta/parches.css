@@ -1,0 +1,17 @@
+/* Prototipo para el banco de pruebas. Corrige defectos medidos en 0.1.0-alpha.1 y añade
+   lo que tres consumidores ya escribieron por su cuenta. No forma parte del paquete. */
+@layer kron {
+  .kron a.k-button:is(:hover, :active) { color: var(--kron-button-text); }
+  .kron a.k-button[data-variant="secondary"]:is(:hover, :active) { color: var(--kron-text); }
+  .kron a.k-button[data-variant="quiet"]:is(:hover, :active) { color: var(--kron-brand-foreground); }
+  .kron .k-button[data-variant="danger"] { background: var(--kron-bg); color: var(--kron-error); border-color: currentColor; }
+  .kron .k-button[aria-busy="true"] { cursor: progress; opacity: var(--kron-disabled); }
+  .kron .k-error { color: var(--kron-error); font-weight: var(--kron-bold); }
+  .kron .k-muted { color: var(--kron-secondary); font-size: var(--kron-small); }
+  .kron .k-badge { white-space: nowrap; }
+  .kron .k-scroll { overflow-x: auto; max-inline-size: 100%; }
+  .kron .k-scroll > .k-table { inline-size: max-content; min-inline-size: 100%; }
+  .kron .k-table :is(th, td) { overflow-wrap: break-word; max-inline-size: 22rem; }
+  .kron :is(h1, h2, h3, .k-button, .k-nav) { overflow-wrap: break-word; }
+  .kron .k-check { min-inline-size: 1.5rem; min-block-size: 1.5rem; }
+}

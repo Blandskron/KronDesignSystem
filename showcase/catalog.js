@@ -21,7 +21,7 @@ function refresh() {
     b.textContent = get("state").value === "loading" ? "Cargando…" : names[i];
     b.removeAttribute("aria-busy");
     if (get("state").value === "loading") b.setAttribute("aria-busy", "true");
-    if (i < 3)
+    if (i < 4)
       b.hidden =
         get("variant").value !== "all" &&
         get("variant").value !== (b.dataset.variant || "primary");
@@ -81,6 +81,7 @@ window.addEventListener("hashchange", () => {
     if (a.hash === location.hash) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");
 });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
 if (!("commandForElement" in HTMLButtonElement.prototype))
   document.querySelector("[commandfor]").onclick = () =>
     get("demo").showModal();

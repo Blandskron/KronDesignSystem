@@ -1,8 +1,24 @@
 .kron .k-field {
   display: grid;
+  align-content: start;
   gap: var(--kron-field-gap);
   font-size: var(--kron-small);
   min-width: 0;
+}
+.kron .k-error {
+  color: var(--kron-error);
+  font-size: var(--kron-small);
+  font-weight: var(--kron-bold);
+}
+.kron .k-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-block-size: 1.5rem;
+}
+.kron .k-choice > .k-check {
+  flex: none;
+  margin: 0;
 }
 .kron .k-card,
 .kron .k-alert {
@@ -26,6 +42,21 @@
 .kron [data-status="error"] {
   color: var(--kron-error);
 }
+.kron [data-status="info"] {
+  color: var(--kron-info);
+}
+.kron .k-badge[data-status="success"] {
+  background: var(--kron-success-subtle);
+}
+.kron .k-badge[data-status="warning"] {
+  background: var(--kron-warning-subtle);
+}
+.kron .k-badge[data-status="error"] {
+  background: var(--kron-error-subtle);
+}
+.kron .k-badge[data-status="info"] {
+  background: var(--kron-info-subtle);
+}
 .kron .k-nav {
   display: flex;
   gap: var(--kron-space-1);
@@ -36,6 +67,7 @@
   border-radius: var(--kron-radius);
   font-size: var(--kron-small);
   text-decoration: none;
+  overflow-wrap: break-word;
   color: var(--kron-secondary);
 }
 .kron .k-nav a:hover {
