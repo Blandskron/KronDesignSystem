@@ -14,7 +14,7 @@ Versión 0.2.1, comprobada en Windows 11 x64 con Node 24. Lo que falta está en 
 | Elemento activo | Su fondo se distingue del de la página en las 10 marcas y los dos temas. En las marcas grises su texto no contrasta menos que el de los demás. | `npm test` |
 | Dependencias | 0 vulnerabilidades | `npm audit` |
 | Archivos publicados | El paquete y el ZIP salen de una copia limpia de la etiqueta. Sus huellas están en `SHA256SUMS.txt`. El paquete de npm es el mismo archivo. | [Versión 0.2.1](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.1) |
-| Tamaño | `kron.css` 4.266 bytes comprimida, 23.584 sin comprimir | `npm test` |
+| Tamaño | `kron.css` 4.328 bytes comprimida, 23.633 sin comprimir | `npm test` |
 | Defectos conocidos | 2 abiertos de 12. Son límites documentados, la raíz anidada y los tokens sin uso interno. | `node evals/defects.mjs` |
 | Consumidores con la hoja nueva | Las portadas de KronIAM y KronPlan no cambian. La de KronRAG solo cambia en oscuro, en los enlaces. | [Resultado](ECOSYSTEM_VALIDATION.md#compatibilidad-antes-de-publicar) |
 | Productos que lo usan | KronDocs, KronIAM, KronRAG, KronPlan y dos proyectos privados | [Ecosistema](ECOSYSTEM_VALIDATION.md) |
