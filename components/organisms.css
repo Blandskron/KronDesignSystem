@@ -26,7 +26,6 @@
   text-align: start;
   border-bottom: 1px solid var(--kron-divider);
   padding: 0.75em;
-  overflow-wrap: break-word;
 }
 .kron .k-table th {
   background: var(--kron-surface);
@@ -46,12 +45,12 @@
 }
 .kron .k-scroll > .k-table :is(th, td) {
   max-inline-size: 22rem;
+  overflow-wrap: break-word;
 }
-@media (max-width: 47.99rem) {
-  .kron :where(:not(.k-scroll)) > .k-table :is(th, td, .k-button, .k-badge) {
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
+/* Without the container nothing can scroll, so long words break instead of widening the page. */
+.kron :where(:not(.k-scroll)) > .k-table :is(.k-button, .k-badge) {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .kron .k-dialog {
   background: var(--kron-raised);

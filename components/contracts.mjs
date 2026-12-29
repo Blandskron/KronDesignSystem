@@ -115,7 +115,7 @@ export default [
   </table>
 </div>`,
     behavior:
-      "Con `.k-scroll` las palabras quedan enteras y la tabla se desplaza dentro de su contenedor. Sin él, en pantallas angostas las palabras largas se parten para no ensanchar la página.",
+      "Con `.k-scroll` las palabras quedan enteras y la tabla se desplaza dentro de su contenedor. Sin él, las palabras largas se parten para no ensanchar la página.",
     avoid: 'Añadir `role="grid"` sin gestionar las flechas.',
     tokens: ["surface", "divider"],
   },

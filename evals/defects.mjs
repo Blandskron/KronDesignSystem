@@ -78,10 +78,10 @@ const PROBES = {
         return n;
       });
     };
-    // El marcado que recomienda el catálogo. Sin contenedor, a 390 px se siguen partiendo para no ensanchar la página.
+    // El marcado que recomienda el catálogo. Sin contenedor se siguen partiendo, para no ensanchar la página.
     const inside = `<div class="k-scroll" tabindex="0" role="region" aria-label="Documentos">${table}</div>`;
     const [a, b, c, d] = await Promise.all([measure(inside, 390), measure(inside, 768), measure(table, 390), measure(table, 768)]);
-    return [a + b + d, `con k-scroll ${a} a 390 px y ${b} a 768 px; sin él, ${c} y ${d}`];
+    return [a + b, `con k-scroll ${a} a 390 px y ${b} a 768 px; sin él, ${c} y ${d}`];
   },
   "A-04 · interactions.js ignora contenido agregado después": async () => {
     const page = await open('<div id="app"></div>', { head: `<script defer src="${link("dist/interactions.js")}"></script>` });

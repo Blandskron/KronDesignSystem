@@ -8,7 +8,7 @@ Corrige los defectos de la primera alfa e incluye una guía para agentes. No ret
 
 - **Botones con forma de enlace.** El texto de `a.k-button` era casi ilegible al pasar el cursor, con un contraste de hasta 1,10:1. Ahora supera 4,5:1 en las 10 marcas y ambos temas.
 - **Texto terciario.** Alcanza 4,5:1 sobre los cuatro fondos. Antes solo lo lograba sobre `bg`.
-- **Tablas.** Con el contenedor `.k-scroll` las palabras quedan enteras y la página no se ensancha. Sin él, las palabras solo se parten por debajo de 48rem.
+- **Tablas.** Con el contenedor `.k-scroll` las palabras quedan enteras y la página no se ensancha. Sin él, la tabla se comporta como en la 0.1.
 - **Botón ocupado.** `aria-busy="true"` muestra un indicador.
 - **Interruptor.** `role="switch"` se dibuja como interruptor. Antes era idéntico a una casilla.
 - **Etiquetas de estado.** Cada estado tiene su propio fondo.

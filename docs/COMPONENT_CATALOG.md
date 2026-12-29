@@ -140,7 +140,7 @@ No anides una raíz dentro de otra. La interior pierde la marca.
 </div>
 ```
 
-**Comportamiento.** Con `.k-scroll` las palabras quedan enteras y la tabla se desplaza dentro de su contenedor. Sin él, en pantallas angostas las palabras largas se parten para no ensanchar la página.
+**Comportamiento.** Con `.k-scroll` las palabras quedan enteras y la tabla se desplaza dentro de su contenedor. Sin él, las palabras largas se parten para no ensanchar la página.
 
 **Evita.** Añadir `role="grid"` sin gestionar las flechas.
 

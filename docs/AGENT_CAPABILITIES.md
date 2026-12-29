@@ -18,9 +18,9 @@ Cada uno ocupa entre 342 y 456 bytes y remite a un documento. Juntos añaden 779
 
 | Skill | Qué debería resolver | Skill + documento | Se activó | Qué ocurre al usarlo | Decisión |
 |---|---|--:|:-:|---|---|
-| `kron-design-system` | Empezar una pantalla con KDS | 0,7 KB | 2 de 3 | Lleva a un documento que solo enumera otros. Ninguno nombra una clase. | **Reescribir** como único skill de consumo |
-| `frontend-integration` | Conectar KDS a un proyecto | 0,9 KB | 1 de 3, y 2 como archivo | El contenido es correcto y útil para empaquetadores y Django. | **Unir** al de consumo |
-| `interaction-design` | Definir estados, foco y cancelación | 3,8 KB | 0 de 3 | Su documento es el más completo, pero describe estados sin decir con qué clase o atributo se logran. | **Unir** al contrato de cada componente |
+| `kron-design-system` | Empezar una pantalla con KDS | 0,7 KB | 2 de 3 | Llevaba a un documento que solo enumera otros. | **Reescrito** en la 0.2.0. Remite a la guía que viaja en el paquete. |
+| `frontend-integration` | Conectar KDS a un proyecto | 0,9 KB | 1 de 3, y 2 como archivo | El contenido es correcto y útil para empaquetadores y Django. | **Unir** al de consumo. Su contenido ya está en INTEGRATION.md. |
+| `interaction-design` | Definir estados, foco y cancelación | 3,8 KB | 0 de 3 | Su documento es el más completo, pero describe estados sin decir con qué clase o atributo se logran. | **Unir** al contrato de cada componente, que existe desde la 0.2.0 |
 | `accessibility-wcag` | Revisar accesibilidad | 0,9 KB | 0 de 3 | Pide comprobar con lector de pantalla, algo que un agente no puede hacer. | **Pasar** lo automático al verificador y dejar el protocolo para personas |
 | `responsive-design` | Comprobar 320 y 1440 px | 1,1 KB | 0 de 3 | La indicación se puede comprobar con una herramienta y no necesita texto. | **Pasar** al verificador |
 | `motion-design` | Animar sin excluir | 1,1 KB | 0 de 3 | Dos reglas útiles. Comparte documento con otros dos skills. | **Unir** al de mantenimiento |
@@ -42,10 +42,11 @@ La especificación de Agent Skills pide que la descripción diga qué hace el sk
 | Capacidad | Para qué sirve | Costo | Qué se comprobó | Decisión |
 |---|---|---|---|---|
 | **AGENTS.md** | Reglas del repositorio para cualquier agente | 1,0 KB por conversación | Codex y Gemini CLI lo leen según su documentación. El Claude Code instalado aquí, 2.1.220, no lo lee. Desde la 2.1.277 sí, cuando no hay un CLAUDE.md. | **Conservar y acortar.** El índice de skills sobra, porque cada cliente ya los lista. Añadir un CLAUDE.md que lo importe. |
-| **SKILLS_GUIDE.md** | Explicar cómo instalar los skills | Solo si se abre | Pide apuntar el cargador a `.agents/skills`. Claude Code no ofrece esa opción. | **Reemplazar** por un comando que los copie donde cada cliente los lee |
+| **SKILLS_GUIDE.md** | Explicar cómo instalar los skills | Solo si se abre | Pedía apuntar el cargador a `.agents/skills`. Claude Code no ofrece esa opción. | **Reemplazado** en la 0.2.0 por `npx @blandskron/design-system skill` |
 | **Buscador de `ui-ux-pro-max`** | Consultar guías de experiencia de usuario | 1,4 KB y 2,2 s por consulta | En inglés responde. «Tabla de datos accesible» devuelve 0 resultados. Con `--design-system` recomienda una fuente externa y otra paleta. | **Sacar** del repositorio y fijar su versión desde KronForge |
-| **COMPONENT_CATALOG.md** | Contratos de los componentes | 3,5 KB | No nombra ninguna de las 21 clases. | **Generarlo** desde los contratos |
+| **COMPONENT_CATALOG.md** | Contratos de los componentes | 13 KB, solo si se abre | No nombraba ninguna clase. | **Generado** desde los contratos en la 0.2.0, con las 27 clases y un ejemplo de cada pieza |
 | **Ficha en KronRegistry** | Descubrir KDS desde otros productos | Fuera del repositorio | No enlaza `llms.txt` y declara los 12 skills. | **Actualizar** al publicar 0.3 |
+| **`llms.txt` y `contracts.json`** | Que otros clientes y programas sepan qué ofrece KDS | 5 KB y 15 KB, solo si se abren | Se generan desde los contratos. Su efecto en agentes no se midió. | **Incluidos** en la 0.2.0 |
 | **Prompts, CLI y servidor MCP** | — | — | No existen. | Solo el verificador está justificado por ahora. La [arquitectura objetivo](TARGET_ARCHITECTURE.md#lo-que-no-se-construirá-todavía) explica el resto. |
 
 Los nombres `kron-design-system`, `kron-branding` y `ui-ux-pro-max` también existen en KronForge y KronCode con otro contenido. Un agente con dos de esos proyectos abiertos puede recibir instrucciones distintas con el mismo nombre. Lo resuelven KDS-36, KDS-37 y KDS-61.
@@ -68,12 +69,12 @@ La adaptación de marca y la optimización de componentes no se midieron con age
 
 ## Prototipo evaluado
 
-Son las tres piezas de `evals/agentic/propuesta`. Ninguna está publicada.
+Son las tres piezas de `evals/agentic/propuesta`. Las dos primeras llegaron a la 0.2.0, ya corregidas. El verificador sigue siendo un prototipo.
 
 | Pieza | Qué aporta | Costo | Qué se midió | Decisión |
 |---|---|---|---|---|
-| **Skill de consumo** | Un inicio listo para copiar, la clase de cada pieza y los errores frecuentes | 3,2 KB al usarlo y 0,3 KB por conversación | Se activó en las 24 entregas. El costo bajó 47 % frente a la versión actual y el CSS a mano, 66 %. | **Construir** en KDS-33, después de corregir el interruptor. Hoy enseña a usar una casilla en su lugar. |
-| **Hoja corregida** | Arregla A-01, A-03 y A-05. Agrega botón de peligro, error de campo, texto secundario y contenedor de tabla. | 1 KB más de CSS | Ninguna de sus 8 tablas desbordó ni partió palabras. | **Llevar** al núcleo por partes, en KDS-21, 23, 24, 41 y 43 |
+| **Skill de consumo** | Un inicio listo para copiar, la clase de cada pieza y los errores frecuentes | 3,2 KB al usarlo y 0,3 KB por conversación | Se activó en las 24 entregas. El costo bajó 47 % frente a la versión actual y el CSS a mano, 66 %. | **Publicado** en la 0.2.0, con el interruptor corregido y sin el verificador |
+| **Hoja corregida** | Arregla A-01, A-03 y A-05. Agrega botón de peligro, error de campo, texto secundario y contenedor de tabla. | 1 KB más de CSS | Ninguna de sus 8 tablas desbordó ni partió palabras. | **En el núcleo** desde la 0.2.0 |
 | **Verificador** | Abre la página en claro, oscuro y a 360 px, y dice qué falla y dónde | Una o dos llamadas por entrega | No provocó ninguna corrección. En 5 de 12 entregas la primera llamada falló porque el agente estaba en otra carpeta. En cambio, encontró defectos reales en tres portadas públicas y sirvió de diagnóstico en una migración. | **Construir** en KDS-34 para auditorías. KDS-35 decide si sigue en el flujo del agente. |
 
 ## Lo que no se midió
