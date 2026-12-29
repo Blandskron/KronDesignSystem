@@ -17,3 +17,17 @@ test("contrast", () => {
     assert.throws(() => palette("#aaaaaa", { ...t, text: t.bg }, false));
   }
 });
+test("active item", () => {
+  for (const [mode, t] of Object.entries(data.themes))
+    for (const [id, brand] of Object.entries(data.brands)) {
+      const { selected, foreground } = brand[mode];
+      const grey = /^#(..)\1\1$/.test(selected);
+      // A grey has no hue to tell it apart, so its lightness has to do it alone.
+      assert.ok(ratio(selected, t.bg) >= (grey ? 1.16 : 1.08), id + " " + mode);
+      if (grey)
+        assert.ok(
+          ratio(foreground, selected) >= ratio(t.secondary, t.bg),
+          id + " " + mode + " looks dimmer than the inactive items",
+        );
+    }
+});

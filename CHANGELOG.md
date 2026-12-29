@@ -1,5 +1,11 @@
 # Cambios
 
+## Sin publicar
+
+### Corregido
+
+- **Tema oscuro sin marca o con una marca gris.** El elemento activo de un menú o de unas pestañas ya se distingue. Antes su fondo casi igualaba el de la página, y su texto era más tenue que el de los demás. También ganan contraste los enlaces, las etiquetas sin estado, los avatares y el botón `quiet`. Afecta a KronDesignSystem, a BLANDSKRON y a quien no indica `data-brand`. En claro, y en las otras ocho marcas, nada cambia.
+
 ## 0.2.0 · 2026-12-29
 
 Corrige los defectos de la primera alfa e incluye una guía para agentes. No retira clases ni tokens.
