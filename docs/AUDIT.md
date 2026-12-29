@@ -1,6 +1,6 @@
 # Auditoría integral · 29 diciembre 2026
 
-> Describe la versión 0.1.0-alpha.1. La 0.2.0 corrigió 13 de los 24 hallazgos y otros tres en parte. Cada fila de [Hallazgos](#hallazgos) indica su estado.
+> Describe la versión 0.1.0-alpha.1. La 0.2.0 corrigió 14 de los 24 hallazgos y otros dos en parte. Cada fila de [Hallazgos](#hallazgos) indica su estado.
 
 Revisa `main` en el commit 980c122 y el paquete npm 0.1.0-alpha.1. Cada afirmación se comprobó ejecutando, midiendo o leyendo la fuente. La revisión inicial del 12 de diciembre se conserva [al final](#precedentes--12-diciembre-2026).
 
@@ -28,7 +28,7 @@ Los marcados con ◆ se reproducen con `node evals/defects.mjs`.
 | A-06 ◆ | P1 | La documentación no dice qué clase usar. | COMPONENT_CATALOG.md no menciona ninguna de las 21 clases. Hay que deducirlas del catálogo visual. | **Corregido en 0.2.0** · KDS-31, KDS-32 |
 | A-07 | P1 | Los consumidores reescriben lo mismo. | 18 soluciones escritas por separado en dos o más de los cinco proyectos revisados. Detalle en [ECOSYSTEM_VALIDATION.md](ECOSYSTEM_VALIDATION.md). | Ciclo 0.4. En parte: la 0.2.0 trae ocho de esas soluciones, y falta que los productos retiren las suyas |
 | A-08 | P1 | Existen dos sistemas llamados KDS. | KronCode mantiene `static/kds` con clases sin prefijo y otros nombres de token bajo `--kron-*`, además de skills homónimos. | KDS-61 |
-| A-09 | P1 | `npm install @blandskron/design-system` instala la alfa sin avisar. | La etiqueta `latest` apunta a 0.1.0-alpha.1. Además, `package.json` fija la etiqueta `alpha` para todo, así que publicar 0.2.0 no lo corregiría. | KDS-26. En parte: `package.json` ya no fija `alpha`. Falta publicar la 0.2.0 en npm |
+| A-09 | P1 | `npm install @blandskron/design-system` instala la alfa sin avisar. | La etiqueta `latest` apunta a 0.1.0-alpha.1. Además, `package.json` fija la etiqueta `alpha` para todo, así que publicar 0.2.0 no lo corregiría. | **Corregido en 0.2.0** · KDS-26 |
 | A-10 | P1 | Los 12 skills no se activan ni sirven fuera de este repositorio. | Ante 36 peticiones naturales, el agente abrió el esperado en 11, y ocho de los doce no se abrieron nunca. Sus rutas apuntan a `docs/`, que un consumidor no tiene. | KDS-33, KDS-36 |
 | A-11 ◆ | P2 | Una raíz `.kron` dentro de otra pierde la marca. | Restricción documentada en ARCHITECTURE.md, sin aviso al incumplirla. | KDS-34 |
 | A-12 ◆ | P2 | Tokens sin uso y sin tipo. | 15 de 57 no los usa ninguna hoja. `tokens.json` pierde el tipo de cada valor. 32 declaraciones llevan valores fijos. | KDS-29, KDS-51 |
