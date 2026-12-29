@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.1 · 2026-12-29
+
+Corrige el tema oscuro de las marcas grises. No cambia clases ni nombres de tokens. Con esta versión KDS queda en pausa y solo recibe correcciones y seguridad.
+
+### Corregido
+
+- **Tema oscuro sin marca o con una marca gris.** El elemento activo de un menú o de unas pestañas ya se distingue. Antes su fondo casi igualaba el de la página, y su texto era más tenue que el de los demás. También ganan contraste los enlaces, las etiquetas sin estado, los avatares y el botón `quiet`. Afecta a KronDesignSystem, a BLANDSKRON y a quien no indica `data-brand`. En claro, y en las otras ocho marcas, nada cambia.
+
 ## 0.2.0 · 2026-12-29
 
 Corrige los defectos de la primera alfa e incluye una guía para agentes. No retira clases ni tokens.

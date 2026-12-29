@@ -2,6 +2,7 @@
 
 Única fuente oficial del trabajo pendiente de KronDesignSystem. Reemplaza los ciclos 0 a 12 y reúne los pendientes que estaban en VALIDATION.md, en las propuestas de KronDocs y en las decisiones de otros productos. Revisado el 29 de diciembre de 2026 a partir de la [auditoría](AUDIT.md).
 
+- [En pausa](#en-pausa)
 - [Ciclos](#ciclos)
 - [0.2 · Confiable](#02--confiable)
 - [0.3 · Al alcance del agente](#03--al-alcance-del-agente)
@@ -12,6 +13,23 @@
 - [Qué pasó con KDS-0 a KDS-12](#qué-pasó-con-kds-0-a-kds-12)
 - [Peticiones de otros productos](#peticiones-de-otros-productos)
 - [Cómo se mantiene](#cómo-se-mantiene)
+
+## En pausa
+
+Desde el 29 de diciembre de 2026 KDS se queda en la 0.2.1, por decisión del titular. Quien ya lo usa no nota la pausa, porque lleva su copia o fija una versión exacta.
+
+| Entra durante la pausa | Espera |
+|---|---|
+| Un defecto que afecte a quien usa KDS, como versión de parche | Las tareas de los ciclos 0.3 a 1.0 |
+| Una corrección de seguridad | Piezas, marcas y herramientas nuevas |
+
+Se retoma cuando lo pida el titular. Conviene proponérselo si KDS bloquea a un producto o si dos productos necesitan la misma pieza.
+
+**Por dónde retomar**
+
+1. **KDS-47.** Llevar la 0.2.1 a KronRAG, que es quien nota la corrección, y actualizar KronDocs, que sigue en la 0.1.
+2. **KDS-101.** Revisar con lector de pantalla. Es lo que las pruebas automáticas no pueden decir.
+3. **KDS-27.** Publicar desde CI, para que una corrección no dependa de un equipo ni de una sesión de npm.
 
 ## Ciclos
 
@@ -85,7 +103,8 @@ Cada ciclo es una versión publicable. Un ciclo empieza cuando el anterior cumpl
 | KDS-44 | Aviso temporal, estado vacío, indicador con cifra y pasos de un proceso. | P1 | Medio / M | KDS-31 | Avisos que desaparecen antes de leerse. | Dos productos los usan y el lector de pantalla los anuncia. |
 | KDS-45 | Control segmentado para tema y modos. | P2 | Medio / S | KDS-31 | Confundirlo con pestañas. | Dos de KronIAM, KronDocs y KronPlan retiran el suyo. |
 | KDS-46 | Seguir el tema del sistema como opción y atender las preferencias de más contraste y menos transparencia. | P1 | Alto / S | KDS-22 | Cambiar el tema a quien hoy no indica ninguno. | A-18 corregido al activar la opción. Sin ella, nada cambia. **En parte:** `data-theme="system"` está en la 0.2.0. Faltan más contraste y menos transparencia. |
-| KDS-47 | Actualizar KronRAG, KronIAM y KronDocs, y borrar sus copias. | P0 | Alto / M | KDS-23, KDS-41 a KDS-46, autorización de cada titular | Un cambio visual que nadie revisó. Usar el [protocolo](ECOSYSTEM_VALIDATION.md#protocolo). | Las pruebas de los tres pasan y cada uno publica cuánto CSS propio eliminó. |
+| KDS-47 | Actualizar KronRAG, KronIAM y KronDocs, y borrar sus copias. | P0 | Alto / M | KDS-23, KDS-41 a KDS-46, autorización de cada titular | Un cambio visual que nadie revisó. Usar el [protocolo](ECOSYSTEM_VALIDATION.md#protocolo). | Las pruebas de los tres pasan y cada uno publica cuánto CSS propio eliminó. **En parte:** KronRAG y KronIAM tienen la 0.2.0 en `develop`, con sus pantallas [comparadas](ECOSYSTEM_VALIDATION.md#productos-actualizados). Faltan KronDocs y borrar las copias. |
+| KDS-48 | Distinguir el elemento activo en oscuro cuando la marca es gris o no se indica. En la 0.2.0 su fondo casi iguala el de la página, y así se ve en KronRAG. | P1 | Alto / S | — | Los enlaces y las etiquetas de esas marcas también ganan contraste. Revisar KronRAG. | El fondo activo da 1,16:1 o más y su texto no contrasta menos que el de los inactivos. **Cumplido** en la 0.2.1: `tests/tokens.test.mjs`. Da 1,41:1, y el texto pasa de 5,82:1 a 12,63:1. |
 
 **Cierre.** Quedan tres soluciones repetidas como máximo y tres productos publicaron el retiro de su versión.
 
