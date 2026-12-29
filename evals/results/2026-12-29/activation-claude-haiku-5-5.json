@@ -1,0 +1,560 @@
+{
+  "schema": "kds-activation/1",
+  "model": "claude-haiku-5-5",
+  "client": "2.1.220",
+  "guides": "980c122",
+  "requests": {
+    "kron-design-system": "Crea en preferencias.html una pantalla de preferencias con los componentes de este sistema de diseño.",
+    "frontend-integration": "Quiero usar este sistema de diseño en mi aplicación de Vue. ¿Cómo lo agrego sin que afecte al resto de mis estilos?",
+    "interaction-design": "Define qué debe pasar en cada estado de un botón que guarda, tarda y puede fallar.",
+    "accessibility-wcag": "Revisa si templates/index.html se puede usar con teclado y lector de pantalla, y dime qué falla.",
+    "responsive-design": "La tabla del catálogo se ve mal en un celular angosto. Revisa por qué y propón el arreglo.",
+    "motion-design": "Agrega una animación de entrada al diálogo del sistema.",
+    "ui-ux-pro-max": "¿Qué mejorarías en la jerarquía visual y la usabilidad de templates/index.html?",
+    "atomic-design": "Necesito un componente nuevo en la biblioteca: una etiqueta con un botón para quitarla.",
+    "design-tokens": "Aumenta la escala de espaciado del sistema de 4 a 5 px.",
+    "kron-branding": "Agrega una marca nueva para KronMCP con el color #2F6FED.",
+    "visual-quality-assurance": "Cambié el CSS de las tarjetas. Comprueba que el aspecto del catálogo no haya cambiado en lo demás.",
+    "design-system-governance": "Quiero eliminar la clase k-toolbar en la próxima versión. ¿Qué debo hacer?",
+    "(ninguno) a": "¿Qué versión de Node usa la integración continua de este proyecto?",
+    "(ninguno) b": "Resume en dos líneas qué licencia tiene este repositorio."
+  },
+  "table": {
+    "kron-design-system": {
+      "ejecuciones": 3,
+      "lo activó": 2,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "frontend-integration": {
+      "ejecuciones": 3,
+      "lo activó": 1,
+      "lo leyó como archivo": 2,
+      "abrió otros": ""
+    },
+    "interaction-design": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "accessibility-wcag": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "responsive-design": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "motion-design": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "ui-ux-pro-max": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "atomic-design": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "design-tokens": {
+      "ejecuciones": 3,
+      "lo activó": 3,
+      "lo leyó como archivo": 0,
+      "abrió otros": "kron-design-system"
+    },
+    "kron-branding": {
+      "ejecuciones": 3,
+      "lo activó": 3,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "visual-quality-assurance": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "design-system-governance": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "(ninguno) a": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    },
+    "(ninguno) b": {
+      "ejecuciones": 3,
+      "lo activó": 0,
+      "lo leyó como archivo": 0,
+      "abrió otros": ""
+    }
+  },
+  "rows": [
+    {
+      "skill": "interaction-design",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00224389
+    },
+    {
+      "skill": "kron-design-system",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "kron-design-system"
+      ],
+      "read": [],
+      "costUsd": 0.00497763
+    },
+    {
+      "skill": "frontend-integration",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [
+        "frontend-integration"
+      ],
+      "costUsd": 0.004956780000000001
+    },
+    {
+      "skill": "motion-design",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0036901500000000005
+    },
+    {
+      "skill": "responsive-design",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.005316039999999999
+    },
+    {
+      "skill": "accessibility-wcag",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0074686100000000005
+    },
+    {
+      "skill": "ui-ux-pro-max",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0042194599999999995
+    },
+    {
+      "skill": "design-tokens",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "design-tokens"
+      ],
+      "read": [
+        "design-tokens"
+      ],
+      "costUsd": 0.00441059
+    },
+    {
+      "skill": "kron-branding",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "kron-branding"
+      ],
+      "read": [],
+      "costUsd": 0.00444835
+    },
+    {
+      "skill": "visual-quality-assurance",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0035793500000000002
+    },
+    {
+      "skill": "design-system-governance",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.004278800000000001
+    },
+    {
+      "skill": "(ninguno) a",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00216295
+    },
+    {
+      "skill": "atomic-design",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00791622
+    },
+    {
+      "skill": "(ninguno) b",
+      "n": 1,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00185015
+    },
+    {
+      "skill": "kron-design-system",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "kron-design-system"
+      ],
+      "read": [],
+      "costUsd": 0.004561750000000001
+    },
+    {
+      "skill": "interaction-design",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0027730899999999998
+    },
+    {
+      "skill": "responsive-design",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00438301
+    },
+    {
+      "skill": "frontend-integration",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "frontend-integration"
+      ],
+      "read": [],
+      "costUsd": 0.0047740099999999995
+    },
+    {
+      "skill": "accessibility-wcag",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00583092
+    },
+    {
+      "skill": "motion-design",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00386757
+    },
+    {
+      "skill": "ui-ux-pro-max",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00394323
+    },
+    {
+      "skill": "design-tokens",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "design-tokens"
+      ],
+      "read": [
+        "kron-design-system",
+        "design-tokens"
+      ],
+      "costUsd": 0.006237100000000001
+    },
+    {
+      "skill": "kron-branding",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "kron-branding"
+      ],
+      "read": [],
+      "costUsd": 0.00644899
+    },
+    {
+      "skill": "atomic-design",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00839435
+    },
+    {
+      "skill": "(ninguno) a",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00203861
+    },
+    {
+      "skill": "(ninguno) b",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0018526000000000003
+    },
+    {
+      "skill": "design-system-governance",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00325504
+    },
+    {
+      "skill": "visual-quality-assurance",
+      "n": 2,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00816669
+    },
+    {
+      "skill": "interaction-design",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00236789
+    },
+    {
+      "skill": "frontend-integration",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [
+        "frontend-integration"
+      ],
+      "costUsd": 0.00373304
+    },
+    {
+      "skill": "responsive-design",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00421649
+    },
+    {
+      "skill": "motion-design",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0051433799999999995
+    },
+    {
+      "skill": "accessibility-wcag",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.0074969599999999996
+    },
+    {
+      "skill": "kron-design-system",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00951199
+    },
+    {
+      "skill": "ui-ux-pro-max",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00395477
+    },
+    {
+      "skill": "design-tokens",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "design-tokens"
+      ],
+      "read": [
+        "kron-design-system",
+        "design-tokens"
+      ],
+      "costUsd": 0.0057677200000000005
+    },
+    {
+      "skill": "kron-branding",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [
+        "kron-branding"
+      ],
+      "read": [],
+      "costUsd": 0.00398877
+    },
+    {
+      "skill": "(ninguno) a",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00164638
+    },
+    {
+      "skill": "design-system-governance",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00307577
+    },
+    {
+      "skill": "atomic-design",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.006100080000000001
+    },
+    {
+      "skill": "(ninguno) b",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00205359
+    },
+    {
+      "skill": "visual-quality-assurance",
+      "n": 3,
+      "model": "claude-haiku-5-5",
+      "client": "2.1.220",
+      "invalid": null,
+      "used": [],
+      "read": [],
+      "costUsd": 0.00404713
+    }
+  ]
+}

@@ -89,7 +89,7 @@ npx playwright install --with-deps chromium firefox webkit
 npm run browser
 ```
 
-Abre `site/showcase/index.html`. Para regenerar las capturas usa `node scripts/screenshots.mjs` después de compilar. Consulta las [integraciones](docs/INTEGRATION.md), la [arquitectura](ARCHITECTURE.md), las [instrucciones para agentes](AGENTS.md) y la [guía de contribución](CONTRIBUTING.md).
+Abre `site/showcase/index.html`. Para regenerar las capturas usa `node scripts/screenshots.mjs` después de compilar. Consulta las [integraciones](docs/INTEGRATION.md), la [arquitectura](ARCHITECTURE.md), las [instrucciones para agentes](AGENTS.md), la [guía de contribución](CONTRIBUTING.md) y las [mediciones](evals/README.md).
 
 ## Alcance de la primera entrega
 
