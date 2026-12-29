@@ -165,10 +165,15 @@ test("a wide table keeps its words and never widens the page", async ({ page }) 
       return n;
     });
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  await open(page, `<main class="k-container"><div class="k-scroll" tabindex="0" role="region" aria-label="Documentos">${table}</div></main>`);
+  const scroll = `<div class="k-scroll" tabindex="0" role="region" aria-label="Documentos">${table}</div>`;
+  await open(page, `<main class="k-container">${scroll}<section class="k-card k-stack">${scroll}</section><div class="k-row">${scroll}</div></main>`);
+  const outside = () =>
+    page.locator(".k-scroll").evaluateAll((all) =>
+      all.filter((el) => el.getBoundingClientRect().right > el.parentElement.getBoundingClientRect().right + 1).length,
+    );
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 700 });
-    expect([width, await broken(), await overflow()]).toEqual([width, 0, 0]);
+    expect([width, await broken(), await overflow(), await outside()]).toEqual([width, 0, 0, 0]);
   }
   await open(page, `<main class="k-container">${table.replaceAll("k-sr-only", "")}</main>`);
   for (const width of [390, 768, 1280]) {
@@ -176,6 +181,13 @@ test("a wide table keeps its words and never widens the page", async ({ page }) 
     expect(await overflow(), `sin contenedor a ${width}`).toBeLessThanOrEqual(0);
     if (width >= 768) expect(await broken()).toBe(0);
   }
+});
+
+test("an error does not stretch the other fields in the row", async ({ page }) => {
+  const field = (extra = "") => `<label class="k-field">Nombre<input class="k-input">${extra}</label>`;
+  await open(page, `<div class="k-grid">${field()}${field('<span class="k-error">Falta el nombre</span>')}</div>`);
+  const heights = await page.locator("input").evaluateAll((all) => all.map((n) => n.getBoundingClientRect().height));
+  expect(heights).toEqual([44, 44]);
 });
 
 test("data-theme=system follows the device and the rest do not", async ({ page }) => {

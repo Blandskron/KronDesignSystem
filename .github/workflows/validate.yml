@@ -15,6 +15,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      # El catálogo se genera. Falla si cambió un contrato y no se guardó.
+      - run: git diff --exit-code
       - run: npm run fixtures
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run browser

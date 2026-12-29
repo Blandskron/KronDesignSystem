@@ -73,7 +73,7 @@ El prototipo del verificador revisó siete páginas públicas el 29 de diciembre
 | Plantillas de KDS | 1 | No sigue el tema del sistema. |
 | Portada de KronPlan | 1 | Un fondo negro fijo en el marco de una imagen, sin efecto en el texto. |
 
-El mismo defecto de KDS, A-01, afecta al botón principal de tres portadas. Se corrige una vez en el núcleo, y KronIAM y KronRAG lo reciben al renovar su copia.
+El mismo defecto de KDS, A-01, afectaba al botón principal de tres portadas. La 0.2.0 lo corrige en el núcleo, y KronIAM y KronRAG lo reciben al renovar su copia. KDS ya sigue el tema del sistema en sus cuatro páginas.
 
 El verificador también señaló dos cosas que no eran errores, los colores fijos de la demostración y de KronPlan. Por eso KDS-34 exige medir los avisos falsos antes de publicarlo.
 
@@ -88,4 +88,14 @@ El verificador también señaló dos cosas que no eran errores, los colores fijo
 
 ## Compatibilidad antes de publicar
 
-KronIAM, KronRAG y KronPlan tienen páginas públicas que se abren sin servidor. Antes de publicar una versión, KDS debe abrirlas con la hoja candidata y comparar las capturas (KDS-28). Así un cambio como el de las tablas se ve en productos reales y no solo en el catálogo.
+KronIAM, KronRAG y KronPlan tienen páginas públicas que se abren sin servidor. Antes de publicar una versión, `node evals/consumers.mjs` las abre con su copia actual y con la hoja candidata, y compara las capturas.
+
+Resultado de la 0.2.0, a 1280 y 360 px en ambos temas:
+
+| Página | Diferencia en reposo | Con el cursor sobre el botón principal |
+|---|--:|---|
+| KronIAM | 0 % | Cambia solo el texto del botón, que ahora se lee |
+| KronRAG | 0 % | Cambia solo el texto del botón, que ahora se lee |
+| KronPlan | 0 % | No usa ese botón |
+
+Son las portadas. Las pantallas internas de cada producto se revisan al actualizar su copia, en KDS-47.

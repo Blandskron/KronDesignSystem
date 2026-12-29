@@ -16,10 +16,10 @@ const { default: tokens } = await import(link("dist/tokens.js"));
 const temp = mkdtempSync(path.join(os.tmpdir(), "kds-defects-"));
 const browser = await chromium.launch();
 let count = 0;
-async function open(body, { width = 1000, head = "", theme = "light", scheme = "light", root = true } = {}) {
+async function open(body, { width = 1000, head = "", theme = "light", scheme = "light" } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 700 }, colorScheme: scheme });
   const file = path.join(temp, `${++count}.html`);
-  const attrs = root ? `class="kron" data-brand="kronflow" data-theme="${theme}"` : 'class="kron"';
+  const attrs = `class="kron" data-brand="kronflow" data-theme="${theme}"`;
   writeFileSync(file, `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Prueba</title><link rel="stylesheet" href="${link("dist/kron.css")}">${head}</head><body ${attrs}>${body}</body></html>`);
   await page.goto(pathToFileURL(file).href);
   return page;
@@ -52,18 +52,18 @@ const PROBES = {
     return [bad.length, `${bad.length} de ${total} combinaciones de marca y tema${bad.length ? `, contraste mínimo ${Math.min(...bad).toFixed(2)}:1` : ""}`];
   },
   "A-02 · el paquete no lleva guía para agentes ni documentación": async () => {
-    const files = JSON.parse(read("package.json")).files.join(" ");
-    const missing = ["skills", "llms.txt", "docs"].filter((f) => !files.includes(f));
-    return [missing.length === 3, `files: ${files}`];
+    const files = JSON.parse(read("package.json")).files;
+    const has = (name) => files.some((f) => f.startsWith(name) && existsSync(path.join(ROOT, f)));
+    const missing = ["skills", "docs"].filter((f) => !has(f)).concat(existsSync(path.join(ROOT, "dist/llms.txt")) ? [] : ["llms.txt"]);
+    return [missing.length, missing.length ? `falta ${missing.join(", ")}` : `files: ${files.join(" ")}`];
   },
   "A-03 · las tablas parten palabras": async () => {
     const heads = ["Documento", "Responsable", "Departamento", "Estado", "Actualizado", "Acciones"];
     const row = ["Manual de procedimientos", "Antonia Fuentes", "Administración", "Pendiente", "12/12/2026", '<button class="k-button">Editar</button>'];
-    const html = `<main class="k-container"><table class="k-table"><caption>Documentos</caption><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${`<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`.repeat(3)}</tbody></table></main>`;
-    const found = {};
-    for (const width of [390, 768, 1000]) {
-      const page = await open(html, { width });
-      found[width] = await page.evaluate(() => {
+    const table = `<table class="k-table"><caption>Documentos</caption><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${`<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`.repeat(3)}</tbody></table>`;
+    const measure = async (html, width) => {
+      const page = await open(`<main class="k-container">${html}</main>`, { width });
+      return page.evaluate(() => {
         let n = 0;
         for (const cell of document.querySelectorAll("th,td")) {
           const t = cell.firstChild;
@@ -77,8 +77,11 @@ const PROBES = {
         }
         return n;
       });
-    }
-    return [found[390] + found[768], Object.entries(found).map(([w, n]) => `${n} palabras a ${w} px`).join(", ")];
+    };
+    // El marcado que recomienda el catálogo. Sin contenedor, a 390 px se siguen partiendo para no ensanchar la página.
+    const inside = `<div class="k-scroll" tabindex="0" role="region" aria-label="Documentos">${table}</div>`;
+    const [a, b, c, d] = await Promise.all([measure(inside, 390), measure(inside, 768), measure(table, 390), measure(table, 768)]);
+    return [a + b + d, `con k-scroll ${a} a 390 px y ${b} a 768 px; sin él, ${c} y ${d}`];
   },
   "A-04 · interactions.js ignora contenido agregado después": async () => {
     const page = await open('<div id="app"></div>', { head: `<script defer src="${link("dist/interactions.js")}"></script>` });
@@ -114,9 +117,9 @@ const PROBES = {
     return [idle.length, `${idle.length} de ${names.length}: ${idle.map((n) => n.replace("--kron-", "")).join(", ")}`];
   },
   "A-18 · no sigue el tema del sistema": async () => {
-    const page = await open("<p>x</p>", { scheme: "dark", root: false });
+    const page = await open("<p>x</p>", { scheme: "dark", theme: "system" });
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    return [luminance(bg.match(/[\d.]+/g).slice(0, 3).map(Number)) > 0.5, `fondo ${bg} con preferencia oscura`];
+    return [luminance(bg.match(/[\d.]+/g).slice(0, 3).map(Number)) > 0.5, `fondo ${bg} con preferencia oscura y data-theme="system"`];
   },
   "A-19 · un interruptor se ve igual que una casilla": async () => {
     const page = await open('<input type="checkbox" class="k-check" aria-label="x" checked>');

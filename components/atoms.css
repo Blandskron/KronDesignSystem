@@ -25,6 +25,7 @@
   transition: transform var(--kron-motion) var(--kron-ease);
 }
 .kron textarea.k-input {
+  inline-size: 100%;
   min-block-size: calc(var(--kron-size) * 2);
   resize: vertical;
 }

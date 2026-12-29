@@ -1,19 +1,21 @@
 # Evidencia · 29 diciembre 2026
 
-Código de `main` en 980c122 y paquete 0.1.0-alpha.1, comprobados en Windows 11 x64 con Node 24. Lo que falta está en el [roadmap](ROADMAP.md) y la explicación de cada problema en la [auditoría](AUDIT.md).
+Versión 0.2.0, comprobada en Windows 11 x64 con Node 24. Lo que falta está en el [roadmap](ROADMAP.md) y la explicación de cada problema en la [auditoría](AUDIT.md).
 
 | Qué se comprobó | Resultado | Cómo repetirlo |
 |---|---|---|
-| Compilación, tokens y licencias | 4 de 4 pruebas. Dos compilaciones limpias dan los mismos archivos. | `npm test` |
+| Compilación, tokens y licencias | 9 de 9 pruebas, con los contratos de las 27 clases y la guía para agentes. | `npm test` |
 | Estilo y marcado | Sin errores | `npm run lint` |
 | Integración | Un botón de 44 px en HTML, Django 6.1.4, React, Vue y Angular. Lo que está fuera de `.kron` no cambia. | `npm run fixtures` y `npm run browser` |
-| Navegadores en Windows | 23 de 24. WebKit no enfoca el enlace de salto con Tab. | `npm run browser` |
+| Navegadores en Windows | 49 de 49 en tres motores. Dos pruebas más se omiten en Firefox y WebKit porque necesitan Chromium. | `npm run browser` |
 | Navegadores en Linux | Los tres motores pasan en CI. | [Ejecuciones de CI](https://github.com/Blandskron/KronDesignSystem/actions) |
-| Accesibilidad automática | axe sin infracciones en el catálogo, en claro y oscuro. No cubre estados. | `npm run browser` |
+| Accesibilidad automática | axe sin infracciones en el catálogo y en los ejemplos de cada pieza, en claro y oscuro. | `npm run browser` |
+| Contraste en cada estado | Texto a 4,5:1 en reposo, con cursor, con foco y pulsado, en 10 marcas y dos temas. Controles y foco a 3:1. | `npm run browser` |
 | Dependencias | 0 vulnerabilidades | `npm audit` |
 | Paquete publicado | Coincide byte a byte con la compilación local. SHA-256 del TGZ 6FA21BE97297A7D6CF181A1CEE430A0ED3A2FC6D3C07A1B76A4C1EAF3051DB44. | `npm pack @blandskron/design-system@0.1.0-alpha.1` |
-| Tamaño | `kron.css` 3.193 bytes comprimida, 14.623 sin comprimir | `npm test` |
-| Defectos conocidos | 12 abiertos | `node evals/defects.mjs` |
+| Tamaño | `kron.css` 4.266 bytes comprimida, 23.584 sin comprimir | `npm test` |
+| Defectos conocidos | 2 abiertos de 12. Son límites documentados, la raíz anidada y los tokens sin uso interno. | `node evals/defects.mjs` |
+| Consumidores con la hoja nueva | KronIAM, KronRAG y KronPlan no cambian en reposo, a 1280 y 360 px en ambos temas | [Resultado](ECOSYSTEM_VALIDATION.md#compatibilidad-antes-de-publicar) |
 | Productos que lo usan | KronDocs, KronIAM, KronRAG, KronPlan y dos proyectos privados | [Ecosistema](ECOSYSTEM_VALIDATION.md) |
 | Efecto en agentes | 60 entregas de un modelo. Con KDS las pantallas se parecen más entre sí, pero cada una cuesta 50 % más. Con los 12 skills fallan 9 de 12. Un skill breve, aún sin publicar, reduce el costo a la mitad. Es una señal, no una prueba. | [Mediciones](../evals/README.md) |
 

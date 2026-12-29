@@ -1,5 +1,6 @@
 .kron .k-field {
   display: grid;
+  align-content: start;
   gap: var(--kron-field-gap);
   font-size: var(--kron-small);
   min-width: 0;

@@ -5,6 +5,7 @@
 | Control | Comando o regla |
 |---|---|
 | Compilación y tokens | `npm test`. Repetir la compilación limpia debe dar los mismos archivos. |
+| Contratos | `npm test`. Cada clase y opción del CSS figura en `components/contracts.mjs`, y lo generado se guarda en el mismo cambio. |
 | Estilo y marcado | `npm run lint` |
 | Integraciones | `npm run fixtures` |
 | Navegadores | `npm run browser` en Chromium, Firefox y WebKit |
@@ -12,6 +13,7 @@
 | Contenido del paquete | `npm pack --dry-run` |
 | Peso | CSS completo de 40 KiB comprimido como máximo. Ningún JavaScript obligatorio. |
 | Defectos conocidos | `node evals/defects.mjs` no muestra un defecto que ya estaba corregido. |
+| Consumidores | `node evals/consumers.mjs` antes de publicar. Cada diferencia queda explicada en el CHANGELOG. |
 | Páginas públicas | Lighthouse con rendimiento de 95 o más, y 100 en accesibilidad, buenas prácticas y SEO |
 
 Se bloquea una regresión visual sin justificar o la pérdida de navegación. Las capturas se comparan por motor en el mismo sistema operativo. Antes de afirmar compatibilidad se completa el protocolo de [ACCESSIBILITY.md](ACCESSIBILITY.md) y la prueba en WebView. Las traducciones y el zoom se revisan a mano.
@@ -28,7 +30,7 @@ Cada componente y cada capacidad declara su nivel. Subir de nivel exige un enlac
 | **Validada** | Se puede usar en un producto. Un cambio incompatible se avisa con una versión de antelación. | Lo anterior y contraste suficiente en cada estado, marca y tema. Tres motores. Captura de referencia comparada en CI. Dos productos la usan sin parchearla. |
 | **Lista para producción** | No se rompe sin una versión mayor. | Lo anterior y revisión manual registrada. Una versión menor completa sin defectos P0 o P1. Migración y reversión documentadas y probadas. |
 
-Hoy todo es experimental. Ningún componente tiene todavía sus estados probados ni una captura comparada en CI.
+Hoy todo es experimental. Los estados ya se prueban en las 10 marcas. Falta comparar capturas en CI y que dos productos usen cada pieza sin parchearla.
 
 ### Capacidades para agentes
 
@@ -57,7 +59,7 @@ KDS se declara estable cuando cumple los doce criterios. Hoy cumple dos y uno es
 | 7 | Migración y reversión probadas en un producto real. | Registro del piloto | No |
 | 8 | Publicación desde CI con procedencia y compilación reproducible. | `npm audit signatures` y comparación de sumas | No |
 | 9 | La guía para agentes alcanza el nivel «Validada». | [Banco de pruebas](../evals/README.md) | No |
-| 10 | CSS dentro del presupuesto y sin JavaScript obligatorio. | `npm test` | Sí, 3,2 KB |
+| 10 | CSS dentro del presupuesto y sin JavaScript obligatorio. | `npm test` | Sí, 4,2 KB |
 | 11 | Dependencias sin vulnerabilidades y licencias registradas. | `npm audit` y [avisos](../THIRD_PARTY_NOTICES.md) | Sí |
 | 12 | Páginas públicas en los valores exigidos por Lighthouse. | [Última medición](VALIDATION.md#última-medición-lighthouse) | Por confirmar |
 

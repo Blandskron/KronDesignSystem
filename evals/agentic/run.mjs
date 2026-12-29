@@ -1,7 +1,7 @@
 // Da a un agente la misma tarea en condiciones que solo difieren en lo que KDS le ofrece, y evalúa la página que entrega.
 //   node evals/agentic/run.mjs --model claude-haiku-5-5 --runs 10 --budget 3 --out evals/results/<fecha>
 // Con --runs 0 solo reevalúa lo guardado. Consume la cuenta con la que `claude` tenga sesión iniciada: lee evals/README.md.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -59,6 +59,14 @@ mkdirSync(guides);
 await exec("git", ["-C", ROOT, "archive", "-o", path.join(store, "guides.tar"), GUIDES, "AGENTS.md", "docs", ".agents"]);
 await exec("tar", ["-xf", "../guides.tar"], { cwd: guides });
 if (!existsSync(path.join(guides, SEARCH))) throw new Error(`No se pudo leer la guía de ${GUIDES}`);
+// La versión de trabajo, empaquetada igual que para npm. Necesita npm run build.
+const fresh = path.join(store, "fresh");
+mkdirSync(fresh);
+const pack = ["npm", "pack", path.resolve(ROOT), "--ignore-scripts", "--silent"];
+await exec(...(process.platform === "win32" ? ["cmd", ["/c", ...pack]] : [pack[0], pack.slice(1)]), { cwd: fresh });
+await exec("tar", ["-xzf", readdirSync(fresh).find((f) => f.endsWith(".tgz"))], { cwd: fresh });
+const next = path.join(fresh, "package");
+const nextText = ["dist/kron.css", "dist/interactions.js", "README.md", "docs/COMPONENT_CATALOG.md", "skills/kron-design-system/SKILL.md"].map((f) => readFileSync(path.join(next, f), "utf8").replaceAll("\r\n", "\n")).join("");
 const proposal = (name) => readFileSync(path.join(HERE, "propuesta", name), "utf8").replaceAll("\r\n", "\n");
 const shortSkill = proposal("SKILL.md").split("## Antes de terminar")[0].trimEnd() + "\n";
 
@@ -93,12 +101,23 @@ const ARMS = {
     },
   },
   // 3b · Propuesta sin verificador, para saber si este se paga.
+  // 4 · Lo que se publica: el paquete de trabajo y su guía, instalada con su propio comando.
+  "kds-nueva": {
+    extra: nextText,
+    setup(dir) {
+      cpSync(next, path.join(dir, PKG), { recursive: true });
+      const done = spawnSync(process.execPath, [path.join(PKG, "bin/kds.mjs"), "skill", "--client", "claude"], { cwd: dir, encoding: "utf8" });
+      if (done.status) throw new Error(done.stderr);
+    },
+  },
   "kds-propuesta-sin-check": { extra: SPEC + shortSkill + proposal("parches.css"), setup: (dir) => improve(dir, shortSkill) },
 };
 // Mismos permisos para todas las condiciones. Incluyen los comandos que KDS ofrece, aunque el proyecto no los tenga.
 const TOOLS = `Read,Glob,Grep,Edit,Write,Skill,Bash(node --check *),Bash(node *kds.mjs*),Bash(python ${SEARCH} *)`;
 const promptOf = (c, arm) => c.prompt + (arm === "sin-kds" ? "" : MENTION);
 const only = opt("--arms")?.split(",") ?? Object.keys(ARMS);
+const unknownArm = only.find((a) => !(a in ARMS));
+if (unknownArm) throw new Error(`No existe la condición ${unknownArm}`);
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 12);
 // Lo que recibió el agente. Si cambia, hay que volver a ejecutar.
 const setupOf = (c, arm) => hash(promptOf(c, arm), c.files, ARMS[arm].extra, TOOLS);
@@ -120,7 +139,7 @@ function authored(dir, c, arm) {
   const text = Object.fromEntries(files.map((f) => [f, readFileSync(path.join(dir, f), "utf8")]));
   const all = Object.values(text).join("\n");
   const css = files.map((f) => (f.endsWith(".css") ? text[f] : [...text[f].matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n"))).join("\n");
-  const kron = readFileSync(path.join(published, "dist/kron.css"), "utf8") + (arm.startsWith("kds-propuesta") ? proposal("parches.css") : "");
+  const kron = readFileSync(path.join(arm === "kds-nueva" ? next : published, "dist/kron.css"), "utf8") + (arm.startsWith("kds-propuesta") ? proposal("parches.css") : "");
   const used = [...new Set([...all.matchAll(/class(?:Name)?\s*=\s*["'`]([^"'`]+)/g)].flatMap((m) => m[1].split(/\s+/)))].filter((k) => /^k-[a-z]/.test(k));
   const vars = [...new Set([...all.matchAll(/var\((--kron-[\w-]+)/g)].map((m) => m[1]))];
   return {

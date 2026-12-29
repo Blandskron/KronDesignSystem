@@ -47,6 +47,10 @@
   gap: var(--kron-space-4);
   min-width: 0;
 }
+/* Without a zero minimum, a wide table inside would widen the whole stack. */
+.kron .k-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
 .kron .k-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
