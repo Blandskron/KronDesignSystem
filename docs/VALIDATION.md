@@ -12,7 +12,7 @@ Versión 0.2.0, comprobada en Windows 11 x64 con Node 24. Lo que falta está en 
 | Accesibilidad automática | axe sin infracciones en el catálogo y en los ejemplos de cada pieza, en claro y oscuro. | `npm run browser` |
 | Contraste en cada estado | Texto a 4,5:1 en reposo, con cursor, con foco y pulsado, en 10 marcas y dos temas. Controles y foco a 3:1. | `npm run browser` |
 | Dependencias | 0 vulnerabilidades | `npm audit` |
-| Archivos publicados | El paquete y el ZIP salen de una copia limpia de la etiqueta. Sus huellas están en `SHA256SUMS.txt`. | [Versión 0.2.0](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.0) |
+| Archivos publicados | El paquete y el ZIP salen de una copia limpia de la etiqueta. Sus huellas están en `SHA256SUMS.txt`. El paquete de npm es el mismo archivo. | [Versión 0.2.0](https://github.com/Blandskron/KronDesignSystem/releases/tag/v0.2.0) |
 | Tamaño | `kron.css` 4.266 bytes comprimida, 23.584 sin comprimir | `npm test` |
 | Defectos conocidos | 2 abiertos de 12. Son límites documentados, la raíz anidada y los tokens sin uso interno. | `node evals/defects.mjs` |
 | Consumidores con la hoja nueva | KronIAM, KronRAG y KronPlan no cambian en reposo, a 1280 y 360 px en ambos temas | [Resultado](ECOSYSTEM_VALIDATION.md#compatibilidad-antes-de-publicar) |
